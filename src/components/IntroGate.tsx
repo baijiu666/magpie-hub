@@ -8,20 +8,13 @@ import type { Plugin } from "@/lib/data";
 import { storageKeys } from "@/lib/storage";
 import { AuthorAvatar } from "@/components/AuthorAvatar";
 
-const SEEN_TTL = 12 * 60 * 60 * 1000;
-
-function fresh(value: string | null) {
-  const at = Number(value ?? 0);
-  return at > 0 && Date.now() - at < SEEN_TTL;
-}
-
 function hasSeen() {
   try {
-    if (fresh(sessionStorage.getItem(storageKeys.intro))) return true;
+    if (localStorage.getItem(storageKeys.intro)) return true;
   } catch {
   }
   try {
-    return fresh(localStorage.getItem(storageKeys.intro));
+    return Boolean(sessionStorage.getItem(storageKeys.intro));
   } catch {
     return false;
   }
