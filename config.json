@@ -19,9 +19,16 @@
     {
       "provider": "github",
       "owner": "baijiu666"
+    },
+    {
+      "provider": "github",
+      "owner": "ki11a-Conton"
     }
   ],
-  "include": [],
+  "include": [
+    "baijiu666/magpie-ShadowBot",
+    "ki11a-Conton/magpie-cloudbase"
+  ],
   "exclude": [
     "magpie",
     "magpie-hub",
