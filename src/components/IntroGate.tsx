@@ -168,16 +168,16 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
           transition={{ duration: 0.22, ease: "easeOut" }}
           className="fixed inset-0 z-[100] overflow-y-auto overscroll-contain bg-background/85 p-3 backdrop-blur-md sm:p-6"
         >
-          <div className="mx-auto flex min-h-full w-full max-w-xl items-center justify-center">
+          <div className="mx-auto flex min-h-full w-full max-w-[440px] items-center justify-center">
             <motion.div
               initial={{ opacity: 0, y: 14, scale: 0.985 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full rounded-[16px] border bg-card p-4 text-ink shadow-card sm:p-6"
+              className="w-full rounded-[16px] border bg-card p-5 text-ink shadow-card sm:p-6"
             >
               <div className="flex items-center gap-2">
                 <AuthorAvatar src="owner.png" name="M" className="size-6 rounded-md border" />
-                <h2 id="intro-gate-title" className="text-lg font-semibold tracking-tight sm:text-xl">
+                <h2 id="intro-gate-title" className="text-[17px] font-semibold tracking-[-0.01em]">
                   使用公告
                 </h2>
               </div>
