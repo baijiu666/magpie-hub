@@ -136,7 +136,7 @@ export function SettingsDialog({
               </Card>
             ))}
 
-            <div className="flex gap-2">
+            <div className="relative">
               <Input
                 id="add-author"
                 aria-label="添加作者"
@@ -152,11 +152,17 @@ export function SettingsDialog({
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="h-11 text-base sm:h-9 sm:text-sm"
+                className="h-11 pr-10 text-base sm:h-9 sm:text-sm"
               />
-              <Button variant="secondary" className="h-11 shrink-0 sm:h-9" onClick={addSource}>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="添加作者"
+                title="添加作者"
+                className="absolute right-1 top-1/2 size-8 -translate-y-1/2 text-ink-3 hover:text-ink"
+                onClick={addSource}
+              >
                 <Plus className="size-4" />
-                添加
               </Button>
             </div>
           </div>
