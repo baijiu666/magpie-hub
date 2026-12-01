@@ -33,6 +33,28 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-ShadowBot",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-ShadowBot",
+      "displayName": "影刀 ShadowBot",
+      "description": "magpie provider for 影刀 ShadowBot（影刀 RPA）：直连 api.winrobot360.com 的六个云端模型，聊天不需要桌面端。支持浏览器登录与从本机导入，账号名与套餐来自 /api/v1/user/info/rich。",
+      "summary": "把影刀 ShadowBot 云端内置的六个模型接进 magpie。聊天直连 https://api.winrobot360.com，不需要 ShadowBot 桌面端。只有「从本机导入」会读取本机 127.0.0.1:42500 的桌面端账号接口与 ShadowBot 数据目录。",
+      "version": "0.9.0",
+      "npmName": "@baijiu666/magpie-shadowbot",
+      "providers": [
+        "shadowbot"
+      ],
+      "paused": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-01T22:21:26Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-ShadowBot.png",
+      "install": "magpie plugin add github:baijiu666/magpie-ShadowBot"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-croli",
       "host": "github.com",
@@ -148,26 +170,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-officeace.png",
       "install": "magpie plugin add github:MYCF711/magpie-officeace"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-ShadowBot",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-ShadowBot",
-      "displayName": "影刀 ShadowBot",
-      "description": "magpie provider for 影刀 ShadowBot（影刀 RPA）：直连 api.winrobot360.com 的六个云端模型，聊天不需要桌面端。支持浏览器登录与从本机导入，账号名与套餐来自 /api/v1/user/info/rich。",
-      "summary": "把影刀 ShadowBot 云端内置的六个模型接进 magpie。聊天直连 https://api.winrobot360.com，不需要 ShadowBot 桌面端，不需要 OpenCode，不访问本机 42500。",
-      "version": "0.8.0",
-      "npmName": "@baijiu666/magpie-shadowbot",
-      "providers": [],
-      "paused": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-01T15:06:36Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-ShadowBot.png",
-      "install": "magpie plugin add github:baijiu666/magpie-ShadowBot"
     },
     {
       "provider": "github",
