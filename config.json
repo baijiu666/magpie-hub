@@ -34,7 +34,8 @@
     "magpie-hub",
     "magpie-registry",
     "magpie-plugin-scaffold",
-    "doubao-work-gateway"
+    "doubao-work-gateway",
+    "MYCF711/magpie-cloudbase"
   ],
   "liveOnLoad": false,
   "gateSeconds": 10,

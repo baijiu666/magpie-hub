@@ -63,28 +63,6 @@
     {
       "provider": "github",
       "owner": "MYCF711",
-      "repo": "magpie-cloudbase",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-cloudbase",
-      "displayName": "magpie-cloudbase",
-      "description": "CloudBase gateway: an OpenAI-compatible endpoint you host yourself on WeChat CloudBase, with local prompt sanitizing",
-      "summary": "A magpie provider plugin for a CloudBase gateway you host yourself — an OpenAI-compatible endpoint on WeChat CloudBase (微信云开发).",
-      "version": "0.4.0",
-      "npmName": "@ki11a-conton/opencode-cloudbase-auth",
-      "providers": [
-        "cloudbase"
-      ],
-      "paused": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-01T17:13:15Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-cloudbase.png",
-      "install": "magpie plugin add github:MYCF711/magpie-cloudbase"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
       "repo": "magpie-dumate-plus",
       "host": "github.com",
       "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",

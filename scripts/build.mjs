@@ -259,8 +259,9 @@ for (const source of sources) {
   }
 
   const included = (repo) => include.has(`${source.owner}/${repo.name}`);
+  const excluded = (repo) => exclude.has(repo.name) || exclude.has(`${source.owner}/${repo.name}`);
   const picked = repos.filter(
-    (repo) => !exclude.has(repo.name) && (included(repo) || isPluginRepo(repo))
+    (repo) => !excluded(repo) && (included(repo) || isPluginRepo(repo))
   );
   const details = [];
   for (let i = 0; i < picked.length; i += 6) {
