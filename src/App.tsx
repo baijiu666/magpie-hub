@@ -16,6 +16,7 @@ import { AuthorAvatar } from "@/components/AuthorAvatar";
 import { GithubMark } from "@/components/GithubMark";
 import { GithubDialog } from "@/components/GithubDialog";
 import { IntroGate } from "@/components/IntroGate";
+import { MagpieBird } from "@/components/MagpieBird";
 import { PluginCard } from "@/components/PluginCard";
 import { ScrollButtons } from "@/components/ScrollButtons";
 import { SettingsDialog, type SourceConfig } from "@/components/SettingsDialog";
@@ -804,13 +805,7 @@ writeGithubToken("");
 
         <main className="flex-1">
           <section className={cn(pageWidth, "pt-10 pb-2 text-center sm:pt-14")}>
-            <img
-              src={new URL("img/magpie.svg", document.baseURI).href}
-              alt=""
-              width={72}
-              height={72}
-              className="mx-auto size-[72px] dark:invert"
-            />
+            <MagpieBird />
             <h1 className="mt-6 text-[clamp(1.95rem,4.2vw,2.75rem)] font-bold leading-[1.15] tracking-[-0.02em]">
               每个 Agent，每个模型。
             </h1>
@@ -1023,11 +1018,7 @@ writeGithubToken("");
             <h2 className="text-[clamp(1.875rem,4vw,2.625rem)] font-[680] leading-[1.1] tracking-[-0.02em]">
               插件从这些仓库读出来。
             </h2>
-            <p className="mt-4 mb-7 max-w-[36em] text-[16px] text-ink-2 sm:text-[17px]">
-              列表来自 GitHub 与 Gitee 的公开接口：构建时生成一份快照，页面打开后还能按需实时刷新。加作者只需要改一行配置。
-            </p>
-
-            <div className="hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-7 hairline-grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
               {sourceStats.map((item) => (
                 <div key={`cell:${item.provider}:${item.owner}`} className="p-6">
                   <div className="flex items-center gap-2.5">
