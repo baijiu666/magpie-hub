@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Database, Plus, RotateCcw, X } from "lucide-react";
 import { toast } from "sonner";
+import { GithubMark } from "@/components/GithubMark";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -97,38 +99,42 @@ export function SettingsDialog({
 
         <div className="min-h-0 flex-1 space-y-4 overflow-y-auto py-4">
           <div className="space-y-2">
-            <Label htmlFor="add-author">作者来源</Label>
-            <ul className="space-y-2">
-              {draft.length === 0 && (
-                <li className="rounded-[10px] border border-dashed px-3 py-2 text-xs text-ink-3">还没有作者</li>
-              )}
-              {draft.map((source) => (
-                <li
-                  key={`${source.provider}:${source.owner}`}
-                  className="flex items-center gap-2 rounded-[10px] border bg-card px-3 py-2"
-                >
-                  <span className="rounded border px-1.5 py-0.5 font-mono text-[10px] text-ink-3">
-                    {source.provider === "gitee" ? "gitee" : "github"}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate text-sm">@{source.owner}</span>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="size-7 shrink-0 text-muted-foreground"
-                    aria-label={`移除 ${source.owner}`}
-                    onClick={() =>
-                      setDraft(
-                        draft.filter(
-                          (item) => ownerKey(item.provider, item.owner) !== ownerKey(source.provider, source.owner)
-                        )
+            {draft.length === 0 ? (
+              <div className="rounded-[14px] border border-dashed px-3 py-2 text-xs text-ink-3">还没有作者</div>
+            ) : null}
+            {draft.map((source) => (
+              <Card
+                key={`${source.provider}:${source.owner}`}
+                className="flex items-center gap-2.5 p-3"
+              >
+                <span className="grid size-8 shrink-0 place-items-center rounded-[10px] border bg-bg-2 text-ink-2">
+                  {source.provider === "github" ? (
+                    <GithubMark className="size-4" />
+                  ) : (
+                    <span className="text-[11px] font-semibold">G</span>
+                  )}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[13px] font-medium">@{source.owner}</p>
+                  <p className="text-[11px] text-ink-3">{source.provider === "github" ? "GitHub" : "Gitee"}</p>
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="size-7 shrink-0 text-muted-foreground"
+                  aria-label={`移除 ${source.owner}`}
+                  onClick={() =>
+                    setDraft(
+                      draft.filter(
+                        (item) => ownerKey(item.provider, item.owner) !== ownerKey(source.provider, source.owner)
                       )
-                    }
-                  >
-                    <X className="size-3.5" />
-                  </Button>
-                </li>
-              ))}
-            </ul>
+                    )
+                  }
+                >
+                  <X className="size-3.5" />
+                </Button>
+              </Card>
+            ))}
 
             <div className="flex gap-2">
               <Input
