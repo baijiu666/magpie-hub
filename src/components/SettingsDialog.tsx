@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle
@@ -86,18 +85,17 @@ export function SettingsDialog({
       <DialogContent
         ref={contentRef}
         tabIndex={-1}
-        className="flex max-h-[min(84vh,720px)] flex-col gap-0 overflow-hidden p-0 sm:max-w-md"
+        className="flex max-h-[min(84vh,720px)] max-w-[440px] flex-col gap-0 overflow-hidden rounded-[16px] border-border bg-card p-5 shadow-card sm:max-w-[440px] sm:p-6"
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           window.setTimeout(() => contentRef.current?.focus(), 20);
         }}
       >
-        <DialogHeader className="shrink-0 px-4 pt-5 sm:px-6">
-          <DialogTitle>设置</DialogTitle>
-          <DialogDescription>作者可以加多个，GitHub 的会实时读取仓库列表。</DialogDescription>
+        <DialogHeader className="shrink-0 space-y-1.5">
+          <DialogTitle className="text-[17px] font-semibold tracking-[-0.01em]">设置</DialogTitle>
         </DialogHeader>
 
-        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6">
+        <div className="min-h-0 flex-1 space-y-4 overflow-y-auto py-4">
           <div className="space-y-2">
             <Label htmlFor="add-author">作者来源</Label>
             <ul className="space-y-2">
@@ -158,16 +156,13 @@ export function SettingsDialog({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[10px] border bg-card p-3">
-            <div className="min-w-0 space-y-0.5">
-              <Label htmlFor="settings-live">每次打开都同步</Label>
-              <p className="text-xs text-muted-foreground">匿名接口 60 次/小时</p>
-            </div>
+            <Label htmlFor="settings-live">每次打开都同步</Label>
             <Switch id="settings-live" checked={draftLive} onCheckedChange={setDraftLive} />
           </div>
 
         </div>
 
-        <DialogFooter className="flex shrink-0 flex-row items-center justify-between gap-2 border-t bg-card px-4 py-3 sm:px-6">
+        <DialogFooter className="mt-1 flex shrink-0 flex-row items-center justify-between gap-2">
           <Button
             variant="ghost"
             size="sm"

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import { GithubMark } from "@/components/GithubMark";
 import { Button } from "@/components/ui/button";
 import {
@@ -156,29 +156,32 @@ export function GithubDialog({
               <label htmlFor="gh-token" className="text-[12.5px] font-medium text-ink-2">
                 Personal access token
               </label>
-              <Input
-                id="gh-token"
-                type="password"
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="ghp_… 或 github_pat_…"
-                value={value}
-                onChange={(event) => setValue(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter") void submit();
-                }}
-                className="h-10 rounded-[10px] font-mono text-[13px]"
-              />
+              <div className="relative">
+                <Input
+                  id="gh-token"
+                  type="password"
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder="ghp_… 或 github_pat_…"
+                  value={value}
+                  onChange={(event) => setValue(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter") void submit();
+                  }}
+                  className="h-10 rounded-[10px] pr-10 font-mono text-[13px]"
+                />
+                <a
+                  href={NEW_TOKEN_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="在 GitHub 生成 token"
+                  title="在 GitHub 生成 token"
+                  className="absolute right-1 top-1/2 grid size-8 -translate-y-1/2 place-items-center rounded-[8px] text-ink-3 transition-colors hover:bg-secondary hover:text-ink"
+                >
+                  <ArrowUpRight className="size-4" />
+                </a>
+              </div>
             </div>
-            <Button variant="outline" size="sm" className="gap-1.5" asChild>
-              <a href={NEW_TOKEN_URL} target="_blank" rel="noreferrer">
-                <GithubMark className="size-3.5" />
-                在 GitHub 生成 token
-              </a>
-            </Button>
-            <p className="text-[12.5px] leading-relaxed text-ink-3">
-              classic token 勾 public_repo 就够；粘一次就记住，只存在这台机器的浏览器里。
-            </p>
             {shown && (
               <p className="rounded-[10px] border border-[#c0392b]/30 bg-[#c0392b]/5 px-3 py-2 text-[12.5px] text-[#c0392b] dark:border-[#f08b7d]/30 dark:bg-[#f08b7d]/10 dark:text-[#f08b7d]">
                 {shown}
