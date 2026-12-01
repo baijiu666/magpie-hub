@@ -23,6 +23,10 @@
     {
       "provider": "github",
       "owner": "ki11a-Conton"
+    },
+    {
+      "provider": "github",
+      "owner": "iJetLi"
     }
   ],
   "include": [
@@ -35,7 +39,9 @@
     "magpie-registry",
     "magpie-plugin-scaffold",
     "doubao-work-gateway",
-    "MYCF711/magpie-cloudbase"
+    "MYCF711/magpie-cloudbase",
+    "iJetLi/magpie-trustoken-auth",
+    "iJetLi/magpie-magicrew-auth"
   ],
   "liveOnLoad": false,
   "gateSeconds": 10,
