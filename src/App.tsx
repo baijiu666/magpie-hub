@@ -5,9 +5,11 @@ import {
   ArrowUpRight,
   ChevronDown,
   Download,
+  Menu,
   SearchX,
   Settings2,
-  SlidersHorizontal
+  SlidersHorizontal,
+  X
 } from "lucide-react";
 import siteConfig from "../config.json";
 import { AuthorAvatar } from "@/components/AuthorAvatar";
@@ -182,7 +184,9 @@ const [channel, setChannel] = useState<Channel>("latest");
   );
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [downloadOpen, setDownloadOpen] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const downloadRef = useRef<HTMLDivElement | null>(null);
+  const mobileNavRef = useRef<HTMLDivElement | null>(null);
 
   const isMobile = useMemo(() => {
     if (typeof navigator === "undefined") return false;
@@ -652,6 +656,22 @@ writeGithubToken("");
     };
   }, [downloadOpen]);
 
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!mobileNavRef.current?.contains(event.target as Node)) setMobileNavOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileNavOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileNavOpen]);
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="flex min-h-dvh flex-col bg-background">
@@ -692,6 +712,52 @@ writeGithubToken("");
             </nav>
 
             <div className="ml-auto flex items-center gap-1 md:ml-1">
+              <div ref={mobileNavRef} className="relative md:hidden">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label={mobileNavOpen ? "关闭导航" : "打开导航"}
+                  aria-haspopup="menu"
+                  aria-expanded={mobileNavOpen}
+                  onClick={() => setMobileNavOpen((open) => !open)}
+                >
+                  {mobileNavOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+                </Button>
+                {mobileNavOpen ? (
+                  <div
+                    role="menu"
+                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-[14px] border bg-card p-1.5 text-left shadow-card"
+                  >
+                    <a
+                      role="menuitem"
+                      href="#plugins"
+                      onClick={() => setMobileNavOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-secondary hover:text-ink"
+                    >
+                      插件
+                    </a>
+                    <a
+                      role="menuitem"
+                      href="#sources"
+                      onClick={() => setMobileNavOpen(false)}
+                      className="block rounded-lg px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-secondary hover:text-ink"
+                    >
+                      来源
+                    </a>
+                    <a
+                      role="menuitem"
+                      href={config.repoUrl ?? `https://github.com/${primaryOwner}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      onClick={() => setMobileNavOpen(false)}
+                      className="flex items-center justify-between rounded-lg px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-secondary hover:text-ink"
+                    >
+                      GitHub
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  </div>
+                ) : null}
+              </div>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <Button

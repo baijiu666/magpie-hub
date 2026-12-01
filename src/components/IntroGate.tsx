@@ -80,11 +80,8 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
   }, []);
 
   function installNow() {
-    if (onNpm && canOpenInMagpie && sample) {
-      window.location.href = `magpie://plugin?name=${encodeURIComponent(sample.npmName ?? sample.repo)}`;
-      return;
-    }
-    void copyWithToast(install, "安装命令已复制");
+    if (!sample) return;
+    window.location.href = `magpie://plugin?name=${encodeURIComponent(sample.npmName ?? sample.repo)}`;
   }
 
   useEffect(() => {
@@ -202,26 +199,26 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                     >
                       <Copy className="size-3.5" />
                     </Button>
-                    <Button
-                      size="icon"
-                      className="size-8 shrink-0"
-                      aria-label={onNpm && canOpenInMagpie ? "在 magpie 中安装" : "安装（复制命令）"}
-                      disabled={!hasSample}
-                      title={onNpm && canOpenInMagpie ? "在 magpie 中打开，按 Install" : "未发布到 npm，点击复制命令"}
-                      onClick={installNow}
-                    >
-                      {onNpm && canOpenInMagpie ? <AppWindow className="size-3.5" /> : <Copy className="size-3.5" />}
-                    </Button>
+                    {onNpm && canOpenInMagpie ? (
+                      <Button
+                        size="icon"
+                        className="size-8 shrink-0"
+                        aria-label="在 magpie 中安装"
+                        disabled={!hasSample}
+                        title="在 magpie 中打开，按 Install"
+                        onClick={installNow}
+                      >
+                        <AppWindow className="size-3.5" />
+                      </Button>
+                    ) : null}
                   </div>
-                  {onNpm && canOpenInMagpie ? (
-                    <p className="text-xs text-ink-3">右侧按钮会在 magpie 里打开插件页，按 Install 完成。</p>
-                  ) : (
+                  {onNpm ? (
                     <p className="text-xs text-ink-3">
-                      {onNpm
-                        ? "手机/平板没有本机 magpie：复制命令，在装了 magpie 的终端里执行。"
-                        : "这个插件没发布到 npm，magpie 的深链只认 npm 包名，只能复制命令安装。"}
+                      {canOpenInMagpie
+                        ? "右侧按钮会在 magpie 里打开插件页，按 Install 完成。"
+                        : "手机/平板没有本机 magpie：复制命令，在装了 magpie 的终端里执行。"}
                     </p>
-                  )}
+                  ) : null}
                 </section>
 
                 <section className="space-y-2">
