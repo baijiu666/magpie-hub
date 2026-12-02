@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { AppWindow, ArrowRight, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -82,21 +83,17 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const timer = window.setTimeout(() => setReady(true), Math.max(0, seconds) * 1000);
+    const readyTimer = window.setTimeout(() => setReady(true), Math.max(0, seconds) * 1000);
     setLeft(seconds);
     const tick = window.setInterval(() => {
       setLeft((value) => (value <= 1 ? 0 : value - 1));
     }, 1000);
 
-    const setSiblingsInert = (inert: boolean) => {
-      const host = rootRef.current?.parentElement;
-      if (!host) return;
-      Array.from(host.children).forEach((element) => {
-        if (element !== rootRef.current) (element as HTMLElement).inert = inert;
-      });
+    const setShellInert = (inert: boolean) => {
+      const shell = document.getElementById("app-shell");
+      if (shell) shell.inert = inert;
     };
-    setSiblingsInert(true);
-    const inertTimer = window.setInterval(() => setSiblingsInert(true), 300);
+    setShellInert(true);
 
     const blockKeys = (event: KeyboardEvent) => {
       if (event.key === "Escape" || event.key === "Esc") {
@@ -123,30 +120,18 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
     };
     document.addEventListener("keydown", blockKeys, true);
 
-    const node = rootRef.current;
-    const parent = node?.parentElement ?? null;
-    const observer = new MutationObserver(() => {
-      const current = rootRef.current;
-      if (!current || document.body.contains(current)) return;
-      const host = parent?.isConnected ? parent : document.body;
-      host.appendChild(current);
-    });
-    observer.observe(document.documentElement, { childList: true, subtree: true });
-
     rootRef.current?.focus();
 
     return () => {
-      window.clearTimeout(timer);
+      window.clearTimeout(readyTimer);
       window.clearInterval(tick);
-      window.clearInterval(inertTimer);
       document.removeEventListener("keydown", blockKeys, true);
-      setSiblingsInert(false);
-      observer.disconnect();
+      setShellInert(false);
       document.body.style.overflow = previousOverflow;
     };
   }, [open, seconds]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
@@ -243,7 +228,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                 <Button
                   className="group relative h-11 w-full overflow-hidden text-[15px]"
                   variant={ready ? "default" : "secondary"}
-                  disabled={!ready || !hasSample}
+                  disabled={!ready}
                   onClick={enter}
                 >
                   {!ready && (
@@ -256,9 +241,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                     />
                   )}
                   <span className="relative inline-flex items-center gap-2">
-                    {!hasSample ? (
-                      "正在载入插件列表…"
-                    ) : ready ? (
+                    {ready ? (
                       <>
                         进入插件列表
                         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
@@ -268,7 +251,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                     )}
                   </span>
                   <span className="sr-only" aria-live="polite">
-                    {hasSample && !ready ? `还有 ${left} 秒` : ""}
+                    {ready ? "" : `还有 ${left} 秒`}
                   </span>
                 </Button>
               </div>
@@ -276,6 +259,7 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

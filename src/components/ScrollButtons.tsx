@@ -13,7 +13,6 @@ function scrollToY(target: number) {
   if (distance < 2) return;
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const root = document.documentElement;
     const previous = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
     root.scrollTop = target;
@@ -59,38 +58,35 @@ function scrollToY(target: number) {
 }
 
 export function ScrollButtons() {
-  const [state, setState] = useState({ scrollable: true, atTop: false, atBottom: false, gateOpen: false });
+  const [state, setState] = useState({ scrollable: false, atTop: true, atBottom: false });
 
   useEffect(() => {
     const update = () => {
       const root = document.documentElement;
       const y = window.scrollY || root.scrollTop || 0;
       const max = root.scrollHeight - root.clientHeight;
-      const scrollable = max > 160;
-      const atTop = y < 8;
-      const atBottom = y > max - 8;
-      const gateOpen = Boolean(document.getElementById("intro-gate"));
+      const next = { scrollable: max > 160, atTop: y < 8, atBottom: y > max - 8 };
       setState((previous) =>
-        previous.scrollable === scrollable &&
-        previous.atTop === atTop &&
-        previous.atBottom === atBottom &&
-        previous.gateOpen === gateOpen
+        previous.scrollable === next.scrollable &&
+        previous.atTop === next.atTop &&
+        previous.atBottom === next.atBottom
           ? previous
-          : { scrollable, atTop, atBottom, gateOpen }
+          : next
       );
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    const timer = window.setInterval(update, 400);
+    const observer = new ResizeObserver(update);
+    observer.observe(document.documentElement);
     return () => {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
-      window.clearInterval(timer);
+      observer.disconnect();
     };
   }, []);
 
-  if (state.gateOpen || !state.scrollable) return null;
+  if (!state.scrollable) return null;
 
   return (
     <div className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-3 z-40 flex flex-col gap-2 sm:right-6">
@@ -98,7 +94,7 @@ export function ScrollButtons() {
         variant="outline"
         size="icon"
         aria-label="回到顶部"
-        aria-disabled={state.atTop}
+        disabled={state.atTop}
         onClick={() => scrollToY(0)}
         className={cn("size-9 bg-background/90 shadow-sm backdrop-blur transition-opacity", state.atTop && "opacity-40")}
       >
@@ -108,7 +104,7 @@ export function ScrollButtons() {
         variant="outline"
         size="icon"
         aria-label="到最底部"
-        aria-disabled={state.atBottom}
+        disabled={state.atBottom}
         onClick={() => scrollToY(document.documentElement.scrollHeight)}
         className={cn(
           "size-9 bg-background/90 shadow-sm backdrop-blur transition-opacity",

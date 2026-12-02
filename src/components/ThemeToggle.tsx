@@ -1,10 +1,9 @@
-import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { motion } from "motion/react";
-import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { setTheme, useTheme } from "@/lib/theme";
 
 type ViewTransitionDocument = Document & {
   startViewTransition?: (callback: () => void) => { ready: Promise<void> };
@@ -13,11 +12,8 @@ type ViewTransitionDocument = Document & {
 const FADE_MS = 420;
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-
-  const dark = mounted && resolvedTheme === "dark";
+  const { resolvedTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
 
   function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
     const next = dark ? "light" : "dark";
@@ -46,12 +42,7 @@ export function ThemeToggle() {
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label="切换主题"
-          onClick={toggleTheme}
-        >
+        <Button variant="ghost" size="icon" aria-label={dark ? "切换到浅色" : "切换到深色"} onClick={toggleTheme}>
           <motion.span
             key={dark ? "sun" : "moon"}
             initial={{ rotate: -35, scale: 0.6, opacity: 0 }}

@@ -9,7 +9,6 @@ export interface ReleaseInfo {
   latest: string;
   stable: string | null;
   latestAt?: string;
-  source: "official" | "snapshot" | "config";
 }
 
 interface OfficialRelease {
@@ -66,18 +65,16 @@ async function fetchOfficial(url: string): Promise<ReleaseChannel | null> {
 }
 
 export async function loadReleaseInfo(
-  snapshot: { latest?: string; stable?: string } | null,
-  fallback: { magpieVersion?: string; magpieStableVersion?: string }
+  snapshot: { latest?: string; stable?: string } | null
 ): Promise<ReleaseInfo | null> {
-  const fallbackStable = snapshot?.stable ?? fallback.magpieStableVersion ?? null;
+  const fallbackStable = snapshot?.stable ?? null;
 
   const cached = readCache();
   if (cached) {
     return {
       latest: cached.latest,
       stable: cached.stable ?? fallbackStable,
-      latestAt: cached.latestAt,
-      source: "official"
+      latestAt: cached.latestAt
     };
   }
 
@@ -88,15 +85,11 @@ export async function loadReleaseInfo(
     return {
       latest: latest.version,
       stable: stableVersion,
-      latestAt: latest.publishedAt,
-      source: "official"
+      latestAt: latest.publishedAt
     };
   }
 
-  if (snapshot?.latest) return { latest: snapshot.latest, stable: fallbackStable, source: "snapshot" };
-  if (fallback.magpieVersion) {
-    return { latest: fallback.magpieVersion, stable: fallback.magpieStableVersion ?? null, source: "config" };
-  }
+  if (snapshot?.latest) return { latest: snapshot.latest, stable: fallbackStable };
   return null;
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { toast } from "sonner";
 import {
@@ -12,7 +12,9 @@ import {
   X
 } from "lucide-react";
 import siteConfig from "../config.json";
+import { createRuleSet, dedupeForks, matchesRule } from "../shared/filters.mjs";
 import { AuthorAvatar } from "@/components/AuthorAvatar";
+import { AuthorChip } from "@/components/AuthorChip";
 import { GithubMark } from "@/components/GithubMark";
 import { GithubDialog } from "@/components/GithubDialog";
 import { IntroGate } from "@/components/IntroGate";
@@ -25,7 +27,16 @@ import { FILTERS, Toolbar, type Filter, type Sort } from "@/components/Toolbar";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-import { applyLive, fetchLive, loadSnapshot, loadVersions, type Author, type Plugin, type Versions } from "@/lib/data";
+import {
+  applyLive,
+  fetchLive,
+  loadSnapshot,
+  loadVersions,
+  type Author,
+  type Plugin,
+  type Versions
+} from "@/lib/data";
+import { copyWithToast } from "@/lib/clipboard";
 import { formatDate } from "@/lib/format";
 import {
   fetchStarred,
@@ -39,13 +50,12 @@ import {
 import { ownerKey } from "@/lib/keys";
 import { assetUrl, loadReleaseInfo, type ReleaseInfo } from "@/lib/releases";
 import { readJson, readStringArray, storageKeys, writeJson } from "@/lib/storage";
+import { themeStorageKey } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const config = siteConfig as {
   title: string;
   heading: string;
-  magpieVersion?: string;
-  magpieStableVersion?: string;
   sources: { provider: "github" | "gitee"; owner?: string; repo?: string }[];
   include: string[];
   exclude: string[];
@@ -60,6 +70,11 @@ const defaultSources: SourceConfig[] = (config.sources ?? [])
   .map((source) => ({ provider: source.provider, owner: source.owner as string }));
 
 const pageWidth = "mx-auto w-full max-w-[1080px] px-4 sm:px-6";
+
+const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase();
+
+const profileUrl = (provider: string, owner: string) =>
+  provider === "gitee" ? `https://gitee.com/${owner}` : `https://github.com/${owner}`;
 
 const FILTER_LABEL_TEXT = (value: Filter) => FILTERS.find((item) => item.value === value)?.label ?? "全部";
 
@@ -166,7 +181,7 @@ export default function App() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("updated");
-const [channel, setChannel] = useState<Channel>("latest");
+  const [channel, setChannel] = useState<Channel>("latest");
   const githubOAuth = useMemo(
     () =>
       config.githubOAuthProxy
@@ -174,6 +189,8 @@ const [channel, setChannel] = useState<Channel>("latest");
         : null,
     []
   );
+  const includeRules = useMemo(() => createRuleSet(config.include), []);
+  const excludeRules = useMemo(() => createRuleSet(config.exclude), []);
   const [favorites, setFavorites] = useState<Set<string>>(() => new Set(readStringArray(storageKeys.stars)));
   const [ghToken, setGhToken] = useState<string>(() => readGithubToken());
   const [ghViewer, setGhViewer] = useState<GithubViewer | null>(null);
@@ -188,6 +205,7 @@ const [channel, setChannel] = useState<Channel>("latest");
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const downloadRef = useRef<HTMLDivElement | null>(null);
   const mobileNavRef = useRef<HTMLDivElement | null>(null);
+  const searchFocusGuard = useRef(false);
 
   const isMobile = useMemo(() => {
     if (typeof navigator === "undefined") return false;
@@ -200,20 +218,30 @@ const [channel, setChannel] = useState<Channel>("latest");
   const [magpieOnline, setMagpieOnline] = useState(false);
   useEffect(() => {
     if (isMobile) return;
+    let cancelled = false;
     let timer = 0;
+    let controller: AbortController | null = null;
     const probe = () => {
-      const controller = new AbortController();
-      timer = window.setTimeout(() => controller.abort(), 1500);
-      fetch("http://127.0.0.1:3425/", { mode: "no-cors", signal: controller.signal })
-        .then(() => setMagpieOnline(true))
-        .catch(() => setMagpieOnline(false))
+      controller?.abort();
+      controller = new AbortController();
+      const current = controller;
+      timer = window.setTimeout(() => current.abort(), 1500);
+      fetch("http://127.0.0.1:3425/", { mode: "no-cors", signal: current.signal })
+        .then(() => {
+          if (!cancelled) setMagpieOnline(true);
+        })
+        .catch(() => {
+          if (!cancelled) setMagpieOnline(false);
+        })
         .finally(() => window.clearTimeout(timer));
     };
     probe();
     const interval = window.setInterval(probe, 20000);
     return () => {
+      cancelled = true;
       window.clearInterval(interval);
       window.clearTimeout(timer);
+      controller?.abort();
     };
   }, [isMobile]);
 
@@ -221,50 +249,34 @@ const [channel, setChannel] = useState<Channel>("latest");
     let lastY = 0;
     const update = () => {
       const y = window.scrollY || document.documentElement.scrollTop || 0;
-setScrolled(y > 4);
+      setScrolled(y > 4);
       const delta = y - lastY;
       lastY = y;
       setScrolledDown(y > 200);
-      if (y < 60) {
-        setPanelExpanded(false);
-      } else if (y > 200 && delta > 2) {
-        setPanelExpanded(false);
-      }
+      if (searchFocusGuard.current) return;
+      if (y < 60) setPanelExpanded(false);
+      else if (y > 200 && delta > 2) setPanelExpanded(false);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    const timer = window.setInterval(update, 500);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.clearInterval(timer);
-    };
+    return () => window.removeEventListener("scroll", update);
   }, []);
 
-const primaryOwner = sources.find((source) => source.provider === "github")?.owner ?? null;
+  const primaryOwner = sources.find((source) => source.provider === "github")?.owner ?? null;
   const avatarMap = useMemo(
     () => new Map(authors.map((author) => [ownerKey(author.provider, author.owner), author.avatar])),
     [authors]
   );
-  const avatarOf = (provider: string, owner: string) => avatarMap.get(ownerKey(provider, owner)) ?? null;
-  const authorGroups = useMemo(
-    () =>
-      (["github", "gitee"] as const)
-        .map((provider) => ({
-          provider,
-          items: sources
-            .filter((source) => source.provider === provider)
-            .map((source) => ({ ...source, avatar: avatarOf(source.provider, source.owner) }))
-        }))
-        .filter((group) => group.items.length > 0),
-    [sources, avatarMap]
-  );
   const authorOptions = useMemo(
-    () => sources.map((source) => ({ ...source, avatar: avatarOf(source.provider, source.owner) })),
+    () =>
+      sources.map((source) => ({
+        ...source,
+        avatar: avatarMap.get(ownerKey(source.provider, source.owner)) ?? null
+      })),
     [sources, avatarMap]
   );
 
-const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase();
-  const isStarred = (plugin: Plugin) => favorites.has(starKey(plugin));
+  const isStarred = useCallback((plugin: Plugin) => favorites.has(starKey(plugin)), [favorites]);
 
   async function sync(list: SourceConfig[] = sources, silent = false) {
     const githubSources = list.filter((source) => source.provider === "github" && source.owner);
@@ -284,7 +296,9 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
           : "同步失败"
         : "";
 
-    setPlugins((previous) => fulfilled.reduce((acc, item) => applyLive(item.owner, item.repos, acc), previous));
+    setPlugins((previous) =>
+      fulfilled.reduce((acc, item) => applyLive(item.owner, item.repos, acc, includeRules), previous)
+    );
     const done = fulfilled.length;
 
     if (!silent) {
@@ -303,7 +317,9 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
   }
 
   useEffect(() => {
+    let focusGuardTimer = 0;
     const onKey = (event: KeyboardEvent) => {
+      if (event.isComposing) return;
       const target = event.target as HTMLElement | null;
       const typing = target && /^(INPUT|TEXTAREA)$/.test(target.tagName);
       const dialogOpen = Boolean(document.querySelector('[role="dialog"]'));
@@ -318,10 +334,17 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
         !event.altKey
       ) {
         event.preventDefault();
+        searchFocusGuard.current = true;
         setPanelExpanded(true);
-        window.requestAnimationFrame(() =>
-          document.querySelector<HTMLInputElement>('input[aria-label="搜索插件"]')?.focus()
-        );
+        window.clearTimeout(focusGuardTimer);
+        window.requestAnimationFrame(() => {
+          const input = document.querySelector<HTMLInputElement>('input[aria-label="搜索插件"]');
+          input?.focus();
+          input?.scrollIntoView({ block: "center" });
+        });
+        focusGuardTimer = window.setTimeout(() => {
+          searchFocusGuard.current = false;
+        }, 600);
       }
       if (event.key === "Escape" && !dialogOpen) {
         if (typing) setQuery("");
@@ -329,7 +352,10 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.clearTimeout(focusGuardTimer);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const booted = useRef(false);
@@ -356,16 +382,14 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       const snapshot = await loadSnapshot();
       void loadVersions().then(async (data) => {
         if (data) setVersions(data);
-        const info = await loadReleaseInfo(data, config);
+        const info = await loadReleaseInfo(data);
         if (info) setReleases(info);
       });
       const allowed = new Set(next.map((source) => ownerKey(source.provider, source.owner)));
       const kept = (snapshot?.plugins ?? []).filter((plugin) => allowed.has(ownerKey(plugin.provider, plugin.owner)));
-      if (kept.length) {
-        setPlugins(kept);
-        setAuthors(snapshot?.authors ?? []);
-        setMagpie(snapshot?.magpie ?? null);
-      }
+      setAuthors(snapshot?.authors ?? []);
+      setMagpie(snapshot?.magpie ?? null);
+      if (kept.length) setPlugins(kept);
       setLoading(false);
 
       const missingOwner = next.some(
@@ -384,16 +408,16 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     })();
   }, []);
 
-  const visible = useMemo(
-    () => plugins.filter((plugin) => !config.exclude.includes(plugin.repo) || config.include.includes(plugin.repo)),
-    [plugins]
-  );
+  const visible = useMemo(() => {
+    const kept = plugins.filter(
+      (plugin) => !matchesRule(excludeRules, plugin.owner, plugin.repo)
+    );
+    return dedupeForks(kept).kept;
+  }, [plugins, excludeRules]);
 
   const filteredPlugins = useMemo(
     () =>
-      ownerFilter
-        ? visible.filter((plugin) => ownerKey(plugin.provider, plugin.owner) === ownerFilter.toLowerCase())
-        : visible,
+      ownerFilter ? visible.filter((plugin) => ownerKey(plugin.provider, plugin.owner) === ownerFilter) : visible,
     [visible, ownerFilter]
   );
 
@@ -408,7 +432,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       starred: filteredPlugins.filter((plugin) => isStarred(plugin)).length,
       paused: filteredPlugins.filter((plugin) => plugin.paused).length
     }),
-    [filteredPlugins, favorites]
+    [filteredPlugins, isStarred]
   );
 
   const sortedPlugins = useMemo(() => {
@@ -445,14 +469,16 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
       return b.time - a.time;
     });
     return decorated.map((item) => item.plugin);
-  }, [filteredPlugins, query, filter, sort, favorites]);
+  }, [filteredPlugins, query, filter, sort, isStarred]);
 
   useEffect(() => {
     if (!ghToken) {
       setGhViewer(null);
+      setGhError(null);
       return;
     }
     let cancelled = false;
+    setGhViewer(null);
     void (async () => {
       try {
         const viewer = await fetchViewer(ghToken);
@@ -478,7 +504,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
   );
 
   useEffect(() => {
-    if (!ghToken || !githubRepoKeys) return;
+    if (!ghToken || !ghViewer || !githubRepoKeys) return;
     let cancelled = false;
     void (async () => {
       const entries = await mapLimit(githubRepoKeys.split(","), 5, async (key) => {
@@ -501,39 +527,42 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
     return () => {
       cancelled = true;
     };
-  }, [ghToken, githubRepoKeys]);
+  }, [ghToken, ghViewer, githubRepoKeys]);
 
-  async function toggleStar(plugin: Plugin) {
-    const key = starKey(plugin);
-    const nextFavorited = !favorites.has(key);
+  const toggleStar = useCallback(
+    async (plugin: Plugin) => {
+      const key = starKey(plugin);
+      const nextFavorited = !favorites.has(key);
 
-    setFavorites((previous) => {
-      const updated = new Set(previous);
-      if (nextFavorited) updated.add(key);
-      else updated.delete(key);
-      writeJson(storageKeys.stars, [...updated]);
-      return updated;
-    });
-
-    if (!ghToken || plugin.provider !== "github") {
-      toast.success(nextFavorited ? `已收藏 ${plugin.repo}` : `已取消收藏 ${plugin.repo}`);
-      return;
-    }
-
-    setStarBusy((previous) => new Set(previous).add(key));
-    try {
-      await setStarred(ghToken, plugin.owner, plugin.repo, nextFavorited);
-      toast.success(nextFavorited ? `已收藏，并在 GitHub 上 star 了 ${plugin.repo}` : `已取消收藏，并撤销了 star`);
-    } catch (error) {
-      toast.warning(`收藏已保存到本机，但 GitHub 上没改成功：${error instanceof Error ? error.message : "未知错误"}`);
-    } finally {
-      setStarBusy((previous) => {
+      setFavorites((previous) => {
         const updated = new Set(previous);
-        updated.delete(key);
+        if (nextFavorited) updated.add(key);
+        else updated.delete(key);
+        writeJson(storageKeys.stars, [...updated]);
         return updated;
       });
-    }
-  }
+
+      if (!ghToken || plugin.provider !== "github") {
+        toast.success(nextFavorited ? `已收藏 ${plugin.repo}` : `已取消收藏 ${plugin.repo}`);
+        return;
+      }
+
+      setStarBusy((previous) => new Set(previous).add(key));
+      try {
+        await setStarred(ghToken, plugin.owner, plugin.repo, nextFavorited);
+        toast.success(nextFavorited ? `已收藏，并在 GitHub 上 star 了 ${plugin.repo}` : `已取消收藏，并撤销了 star`);
+      } catch (error) {
+        toast.warning(`收藏已保存到本机，但 GitHub 上没改成功：${error instanceof Error ? error.message : "未知错误"}`);
+      } finally {
+        setStarBusy((previous) => {
+          const updated = new Set(previous);
+          updated.delete(key);
+          return updated;
+        });
+      }
+    },
+    [favorites, ghToken]
+  );
 
   async function connectGithub(token: string) {
     const viewer = await fetchViewer(token);
@@ -565,10 +594,7 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
 
     setPlugins((previous) =>
       previous.filter((plugin) =>
-        nextSources.some(
-          (source) =>
-            source.provider === plugin.provider && source.owner.toLowerCase() === plugin.owner.toLowerCase()
-        )
+        nextSources.some((source) => ownerKey(source.provider, source.owner) === ownerKey(plugin.provider, plugin.owner))
       )
     );
 
@@ -578,16 +604,15 @@ const starKey = (plugin: Plugin) => `${plugin.owner}/${plugin.repo}`.toLowerCase
   function handleReset() {
     try {
       Object.values(storageKeys).forEach((key) => localStorage.removeItem(key));
-      localStorage.removeItem("theme");
+      localStorage.removeItem(themeStorageKey);
     } catch {
     }
     try {
       sessionStorage.removeItem(storageKeys.intro);
     } catch {
     }
+    writeGithubToken("");
     setSettingsOpen(false);
-writeGithubToken("");
-    localStorage.removeItem("theme");
     setLiveOnLoad(Boolean(config.liveOnLoad));
     location.reload();
   }
@@ -605,33 +630,37 @@ writeGithubToken("");
 
   const channels = useMemo(() => {
     const list: { id: Channel; label: string; version: string; at?: string }[] = [];
-    const latest = releases?.latest ?? versions?.latest ?? config.magpieVersion;
-    const stable = releases?.stable ?? versions?.stable ?? config.magpieStableVersion;
+    const latest = releases?.latest ?? versions?.latest;
+    const stable = releases?.stable ?? versions?.stable;
     if (latest) list.push({ id: "latest", label: "最新版", version: latest, at: releases?.latestAt });
     if (stable) list.push({ id: "stable", label: "稳定版", version: stable });
     return list;
   }, [releases, versions]);
 
   const activeChannel = channels.find((item) => item.id === channel) ?? channels[0];
-  const activeVersion = activeChannel?.version ?? releases?.latest ?? config.magpieVersion ?? "";
+  const activeVersion = activeChannel?.version ?? "";
 
-  const sourceStats = authorGroups.flatMap((group) =>
-    group.items.map((item) => ({
-      ...item,
-      total: filteredPlugins.filter((plugin) => plugin.provider === item.provider && plugin.owner === item.owner).length,
-      latest: filteredPlugins
-        .filter((plugin) => plugin.provider === item.provider && plugin.owner === item.owner)
-        .reduce<string | null>((latest, plugin) => {
-          if (!latest) return plugin.updatedAt;
-          return new Date(plugin.updatedAt) > new Date(latest) ? plugin.updatedAt : latest;
-        }, null)
-    }))
-  );
+  const pluginStats = useMemo(() => {
+    const stats = new Map<string, { total: number; latest: string | null }>();
+    for (const plugin of filteredPlugins) {
+      const key = ownerKey(plugin.provider, plugin.owner);
+      const entry = stats.get(key) ?? { total: 0, latest: null };
+      entry.total += 1;
+      if (!entry.latest || new Date(plugin.updatedAt).getTime() > new Date(entry.latest).getTime()) {
+        entry.latest = plugin.updatedAt;
+      }
+      stats.set(key, entry);
+    }
+    return stats;
+  }, [filteredPlugins]);
 
-  
+  const sourceStats = authorOptions.map((item) => {
+    const stats = pluginStats.get(ownerKey(item.provider, item.owner));
+    return { ...item, total: stats?.total ?? 0, latest: stats?.latest ?? null };
+  });
 
   const collapsed = (forceCollapsed || scrolledDown) && !panelExpanded;
-  const activeOwner = ownerFilter?.split(":")[1] ?? null;
+  const activeOwner = authorOptions.find((item) => ownerKey(item.provider, item.owner) === ownerFilter)?.owner ?? null;
 
   const platform = useMemo<Platform>(() => detectPlatform(), []);
 
@@ -675,16 +704,17 @@ writeGithubToken("");
 
   return (
     <TooltipProvider delayDuration={200}>
-      <div className="flex min-h-dvh flex-col bg-background">
-<header
+      <div id="app-shell" className="flex min-h-dvh flex-col bg-background">
+        <header
           className={cn(
             "sticky top-0 z-40 bg-background/80 backdrop-blur-md transition-colors supports-[backdrop-filter]:bg-background/68",
             scrolled && "border-b"
           )}
         >
-          <div className={cn(pageWidth, "flex h-[60px] items-center gap-2.5 sm:gap-3")}>
+          <div className={cn(pageWidth, "flex h-[60px] items-center gap-2 sm:gap-3")}>
             <a
               href="./"
+              aria-label={config.title}
               onClick={(event) => {
                 event.preventDefault();
                 scrollToTop();
@@ -692,7 +722,9 @@ writeGithubToken("");
               className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
             >
               <AuthorAvatar src="owner.png" name={config.title} className="size-7 rounded-lg border" />
-              <span className="text-[17px] font-[650] tracking-[-0.01em]">{config.title}</span>
+              <span className="hidden text-[17px] font-[650] tracking-[-0.01em] min-[380px]:inline">
+                {config.title}
+              </span>
             </a>
 
             <nav className="ml-auto hidden items-center gap-6 text-[14px] text-ink-2 md:flex">
@@ -712,25 +744,24 @@ writeGithubToken("");
               </a>
             </nav>
 
-            <div className="ml-auto flex items-center gap-1 md:ml-1">
+            <div className="ml-auto flex items-center gap-0.5 md:ml-1">
               <div ref={mobileNavRef} className="relative md:hidden">
                 <Button
                   variant="ghost"
                   size="icon"
                   aria-label={mobileNavOpen ? "关闭导航" : "打开导航"}
-                  aria-haspopup="menu"
                   aria-expanded={mobileNavOpen}
+                  aria-controls="mobile-nav"
                   onClick={() => setMobileNavOpen((open) => !open)}
                 >
                   {mobileNavOpen ? <X className="size-4" /> : <Menu className="size-4" />}
                 </Button>
                 {mobileNavOpen ? (
                   <div
-                    role="menu"
-                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-44 rounded-[14px] border bg-card p-1.5 text-left shadow-card"
+                    id="mobile-nav"
+                    className="absolute left-0 top-[calc(100%+8px)] z-50 w-44 rounded-[14px] border bg-card p-1.5 text-left shadow-card"
                   >
                     <a
-                      role="menuitem"
                       href="#plugins"
                       onClick={() => setMobileNavOpen(false)}
                       className="block rounded-lg px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-secondary hover:text-ink"
@@ -738,7 +769,6 @@ writeGithubToken("");
                       插件
                     </a>
                     <a
-                      role="menuitem"
                       href="#sources"
                       onClick={() => setMobileNavOpen(false)}
                       className="block rounded-lg px-3 py-2 text-[14px] text-ink-2 transition-colors hover:bg-secondary hover:text-ink"
@@ -746,7 +776,6 @@ writeGithubToken("");
                       来源
                     </a>
                     <a
-                      role="menuitem"
                       href={config.repoUrl ?? `https://github.com/${primaryOwner}`}
                       target="_blank"
                       rel="noreferrer"
@@ -826,8 +855,8 @@ writeGithubToken("");
                     size="lg"
                     className="w-9 rounded-none border-l border-white/25 px-0 dark:border-black/20"
                     aria-label="选择其他平台或架构"
-                    aria-haspopup="menu"
                     aria-expanded={downloadOpen}
+                    aria-controls="download-menu"
                     onClick={() => setDownloadOpen((open) => !open)}
                   >
                     <ChevronDown className={cn("size-4 transition-transform", downloadOpen && "rotate-180")} />
@@ -836,8 +865,8 @@ writeGithubToken("");
 
                 {downloadOpen ? (
                   <div
-                    role="menu"
-                    className="absolute right-0 top-[calc(100%+8px)] z-50 w-[272px] rounded-[14px] border bg-card p-1.5 text-left shadow-card"
+                    id="download-menu"
+                    className="absolute left-1/2 top-[calc(100%+8px)] z-50 w-[272px] max-w-[calc(100vw_-_2rem)] -translate-x-1/2 rounded-[14px] border bg-card p-1.5 text-left shadow-card max-sm:bottom-[calc(100%+8px)] max-sm:top-auto"
                   >
                     {PLATFORMS.map((group) => (
                       <div key={group.key}>
@@ -848,7 +877,6 @@ writeGithubToken("");
                         {group.archs.map((arch) => (
                           <a
                             key={arch.label}
-                            role="menuitem"
                             href={assetUrl(activeChannel?.id ?? "latest", activeVersion, arch.file)}
                             target="_blank"
                             rel="noreferrer"
@@ -873,30 +901,31 @@ writeGithubToken("");
               </Button>
             </div>
 
-            <div
-              className="mt-6 inline-flex items-center gap-1 rounded-full border bg-bg-2 p-1"
-              role="tablist"
-              aria-label="发行通道"
-            >
-              {channels.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={channel === item.id}
-                  title={item.at ? `${item.label} v${item.version}，发布于 ${formatDate(item.at)}` : undefined}
-                  onClick={() => setChannel(item.id)}
-                  className={cn(
-                    "rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
-                    channel === item.id
-                      ? "bg-card font-medium text-ink ring-1 ring-border"
-                      : "text-ink-3 hover:text-ink-2"
-                  )}
-                >
-                  {item.label} <span className="font-mono text-[12px]">{item.version}</span>
-                </button>
-              ))}
-            </div>
+            {channels.length > 0 && (
+              <div
+                className="mt-6 inline-flex items-center gap-1 rounded-full border bg-bg-2 p-1"
+                role="group"
+                aria-label="发行通道"
+              >
+                {channels.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={activeChannel?.id === item.id}
+                    title={item.at ? `${item.label} v${item.version}，发布于 ${formatDate(item.at)}` : undefined}
+                    onClick={() => setChannel(item.id)}
+                    className={cn(
+                      "rounded-full px-3.5 py-1.5 text-[13px] transition-colors",
+                      activeChannel?.id === item.id
+                        ? "bg-card font-medium text-ink ring-1 ring-border"
+                        : "text-ink-3 hover:text-ink-2"
+                    )}
+                  >
+                    {item.label} <span className="font-mono text-[12px]">{item.version}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </section>
 
           <section id="plugins" className={cn(pageWidth, "pt-10 sm:pt-12")}>
@@ -906,11 +935,7 @@ writeGithubToken("");
                 一条命令，装进 magpie。
               </h2>
             </div>
-            <div
-              className="sticky top-[60px] z-30 -mx-4 mt-5 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6"
-              data-collapsed={collapsed}
-              data-scrolled={scrolledDown}
-            >
+            <div className="sticky top-[60px] z-30 -mx-4 mt-5 bg-background/85 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6">
               {collapsed ? (
                 <motion.button
                   key="mini"
@@ -919,15 +944,16 @@ writeGithubToken("");
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.16, ease: "easeOut" }}
                   onClick={() => setPanelExpanded(true)}
+                  aria-expanded={false}
                   className="flex h-10 w-full items-center gap-2 rounded-full border bg-card px-3.5 text-[12px] text-ink-3"
                 >
                   <SlidersHorizontal className="size-3.5" />
-<span className="truncate font-medium text-ink">
+                  <span className="truncate font-medium text-ink">
                     {FILTER_LABEL_TEXT(filter)}
                     {activeOwner ? ` · @${activeOwner}` : ""}
                     {query.trim() ? ` · “${query.trim()}”` : ""}
                   </span>
-                  <span className="tabular-nums">{sortedPlugins.length} 个</span>
+                  <span className="shrink-0 tabular-nums">{sortedPlugins.length} 个</span>
                   <ChevronDown className="ml-auto size-4 shrink-0" />
                 </motion.button>
               ) : (
@@ -981,7 +1007,6 @@ writeGithubToken("");
                       onToggleStar={toggleStar}
                       starBusy={starBusy.has(starKey(plugin))}
                       canOpenInMagpie={magpieOnline && !isMobile}
-                      isMobile={isMobile}
                     />
                   </div>
                 ))}
@@ -993,7 +1018,7 @@ writeGithubToken("");
                 </span>
                 <p className="mt-4 text-[15px] font-medium">{hasFilters ? "没有匹配的插件" : "这里还没有插件"}</p>
                 <p className="mt-1 max-w-sm text-[13.5px] text-ink-3">
-                  {hasFilters ? "换个关键词，或切回「全部」。" : "先跑 npm run data 生成快照。"}
+                  {hasFilters ? "换个关键词，或切回「全部」。" : "插件列表还没准备好，稍后刷新试试。"}
                 </p>
                 {hasFilters && (
                   <Button
@@ -1022,19 +1047,9 @@ writeGithubToken("");
               {sourceStats.map((item) => (
                 <div key={`cell:${item.provider}:${item.owner}`} className="p-6">
                   <div className="flex items-center gap-2.5">
-                    {item.avatar ? (
-                      <img
-                        src={new URL(item.avatar, document.baseURI).href}
-                        alt=""
-                        className="size-6 rounded-full border"
-                      />
-                    ) : (
-                      <span className="grid size-6 place-items-center rounded-full border bg-secondary text-[10px] uppercase text-ink-3">
-                        {item.owner.slice(0, 1)}
-                      </span>
-                    )}
-                    <span className="text-[15px] font-semibold tracking-[-0.01em]">@{item.owner}</span>
-                    <span className="ml-auto rounded-md border px-1.5 py-0.5 font-mono text-[11px] text-ink-3">
+                    <AuthorAvatar src={item.avatar} name={item.owner} className="size-6 rounded-full border" />
+                    <span className="min-w-0 truncate text-[15px] font-semibold tracking-[-0.01em]">@{item.owner}</span>
+                    <span className="ml-auto shrink-0 rounded-md border px-1.5 py-0.5 font-mono text-[11px] text-ink-3">
                       {item.provider}
                     </span>
                   </div>
@@ -1046,9 +1061,7 @@ writeGithubToken("");
                   </p>
                   <p className="mt-2 text-[13px] text-ink-3">最近更新 {formatDate(item.latest)}</p>
                   <a
-                    href={
-                      item.provider === "gitee" ? `https://gitee.com/${item.owner}` : `https://github.com/${item.owner}`
-                    }
+                    href={profileUrl(item.provider, item.owner)}
                     target="_blank"
                     rel="noreferrer"
                     className="mt-4 inline-flex items-center gap-1 text-[13px] text-ink-2 transition-colors hover:text-ink"
@@ -1076,10 +1089,11 @@ writeGithubToken("");
               <Button
                 size="lg"
                 onClick={() => {
-                  void navigator.clipboard?.writeText(sample?.install ?? "").then(
-                    () => toast.success(sample ? "安装命令已复制" : "还没有插件可复制"),
-                    () => toast.error("浏览器不给写剪贴板")
-                  );
+                  if (!sample) {
+                    toast.error("还没有插件可复制");
+                    return;
+                  }
+                  void copyWithToast(sample.install, "安装命令已复制");
                 }}
               >
                 复制安装命令
@@ -1110,41 +1124,36 @@ writeGithubToken("");
         </main>
 
         <footer className="border-t py-6 text-[13px] text-ink-3">
-          <div className={cn(pageWidth, "flex flex-wrap items-center justify-between gap-x-6 gap-y-4")}>
+          <div className={cn(pageWidth, "flex flex-wrap items-center justify-between gap-x-6 gap-y-3")}>
             <a
               href="https://github.com/yetone/magpie"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap transition-colors hover:text-ink"
             >
-              <AuthorAvatar src={magpie?.avatar ?? null} name={magpie?.owner ?? "yetone"} className="size-5 rounded-full" />
-              magpie <span className="text-ink-3/70">@{magpie?.owner ?? "yetone"}</span>
+              <AuthorAvatar
+                src={magpie?.avatar ?? null}
+                name={magpie?.owner ?? "yetone"}
+                className="size-5 rounded-full"
+              />
+              magpie <span className="text-ink-3">@{magpie?.owner ?? "yetone"}</span>
             </a>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              {authorGroups.map((group) => (
-                <div key={group.provider} className="flex items-center gap-2">
-                  <div className="flex items-center gap-2">
-                    {group.items.map((item) => (
-                      <a
-                        key={`foot:${item.provider}:${item.owner}`}
-                        href={item.provider === "gitee" ? `https://gitee.com/${item.owner}` : `https://github.com/${item.owner}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full border px-2 py-1 transition-colors hover:text-ink",
-                          ownerFilter === ownerKey(item.provider, item.owner) && "border-ink/30 text-ink"
-                        )}
-                      >
-                        <AuthorAvatar src={item.avatar} name={item.owner} className="size-5 rounded-full" />
-                        {item.owner}
-                      </a>
-                    ))}
-                  </div>
-                </div>
+            <div className="flex max-w-full flex-wrap items-center gap-1.5">
+              {authorOptions.map((item) => (
+                <AuthorChip
+                  key={`foot:${item.provider}:${item.owner}`}
+                  provider={item.provider}
+                  owner={item.owner}
+                  avatar={item.avatar}
+                  href={profileUrl(item.provider, item.owner)}
+                  active={ownerFilter === ownerKey(item.provider, item.owner)}
+                />
               ))}
             </div>
           </div>
-          <div className={cn(pageWidth, "mt-4 text-[12.5px] text-ink-3/80")}>© 2026 {config.title} · 插件版权归各自作者所有</div>
+          <div className={cn(pageWidth, "mt-4 text-[12.5px] text-ink-3")}>
+            © 2026 {config.title} · 插件版权归各自作者所有
+          </div>
         </footer>
 
         <ScrollButtons />
@@ -1163,6 +1172,7 @@ writeGithubToken("");
           open={settingsOpen}
           onOpenChange={setSettingsOpen}
           sources={sources}
+          avatars={avatarMap}
           liveOnLoad={liveOnLoad}
           onSave={handleSave}
           onReset={handleReset}

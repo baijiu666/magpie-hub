@@ -11,17 +11,36 @@ export interface DeviceCodeGrant {
   expiresInSeconds: number;
 }
 
-async function postJson(url: string, payload: unknown) {
+async function postJson(url: string, payload: unknown, signal?: AbortSignal) {
   const response = await fetch(url, {
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json" },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal
   });
   return { status: response.status, data: (await response.json()) as Record<string, unknown> };
 }
 
-export async function requestDeviceCode(config: GithubOAuthConfig): Promise<DeviceCodeGrant> {
-  const { status, data } = await postJson(`${config.proxyUrl}/device/code`, { scope: config.scope });
+function wait(ms: number, signal?: AbortSignal) {
+  return new Promise<void>((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException("已取消", "AbortError"));
+      return;
+    }
+    const onAbort = () => {
+      window.clearTimeout(timer);
+      reject(new DOMException("已取消", "AbortError"));
+    };
+    const timer = window.setTimeout(() => {
+      signal?.removeEventListener("abort", onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", onAbort, { once: true });
+  });
+}
+
+export async function requestDeviceCode(config: GithubOAuthConfig, signal?: AbortSignal): Promise<DeviceCodeGrant> {
+  const { status, data } = await postJson(`${config.proxyUrl}/device/code`, { scope: config.scope }, signal);
   if (status >= 400 || typeof data.device_code !== "string") {
     throw new Error(typeof data.error === "string" ? data.error : "无法取得设备验证码");
   }
@@ -38,14 +57,15 @@ export async function pollDeviceToken(
   config: GithubOAuthConfig,
   deviceCode: string,
   intervalSeconds: number,
-  expiresInSeconds: number
+  expiresInSeconds: number,
+  signal?: AbortSignal
 ): Promise<string> {
   const deadline = Date.now() + expiresInSeconds * 1000;
   let waitSeconds = Math.max(1, intervalSeconds);
 
   while (Date.now() < deadline) {
-    await new Promise((resolve) => setTimeout(resolve, waitSeconds * 1000));
-    const { data } = await postJson(`${config.proxyUrl}/device/token`, { deviceCode });
+    await wait(waitSeconds * 1000, signal);
+    const { data } = await postJson(`${config.proxyUrl}/device/token`, { deviceCode }, signal);
 
     if (typeof data.access_token === "string") return data.access_token;
 

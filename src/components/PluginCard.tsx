@@ -18,7 +18,6 @@ interface PluginCardProps {
   onToggleStar: (plugin: Plugin) => void;
   starBusy?: boolean;
   canOpenInMagpie: boolean;
-  isMobile: boolean;
   index: number;
 }
 
@@ -86,8 +85,6 @@ function PluginCardBase({
       className="h-full"
     >
       <Card
-        data-plugin={plugin.repo}
-        data-provider={plugin.provider}
         className={cn(
           "group flex min-w-0 flex-col transition-colors duration-200 hover:border-ink/20 hover:shadow-card",
           plugin.paused && "opacity-75"
@@ -149,7 +146,7 @@ function PluginCardBase({
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="flex h-[54px] flex-wrap content-start gap-1.5 overflow-hidden px-4 pb-4 sm:px-5">
+        <CardContent className="flex min-h-[54px] flex-wrap content-start gap-1.5 overflow-hidden px-4 pb-4 sm:px-5">
           {plugin.paused && (
             <Badge variant="outline" className="text-ink-3">
               维护
@@ -168,7 +165,6 @@ function PluginCardBase({
         </CardContent>
 
         <CardFooter className="mt-auto flex-col items-stretch gap-2.5 px-4 pb-4 pt-0 sm:px-5 sm:pb-5">
-          {/* 整块命令就是复制按钮：点哪儿都能复制，不用再单独放一个「复制」 */}
           <button
             type="button"
             onClick={copyInstall}
@@ -202,9 +198,6 @@ function PluginCardBase({
               {plugin.stars > 0 ? ` · ★ ${plugin.stars}` : ""}
             </span>
             <div className="flex shrink-0 items-center gap-1">
-              {/* 深链只认 npm 包名（magpie 的原话：magpie://plugin links name a package），
-                  没发布到 npm 或没检测到本机 magpie 时，这枚按钮点了也只能复制命令 —— 干脆不显示，
-                  上面的命令块本来就能点着复制。 */}
               {onNpm && canOpenInMagpie && (
                 <Button
                   variant="outline"

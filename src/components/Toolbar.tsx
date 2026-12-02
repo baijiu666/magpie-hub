@@ -1,19 +1,13 @@
 import { Search } from "lucide-react";
+import { AuthorChip } from "@/components/AuthorChip";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { AuthorAvatar } from "@/components/AuthorAvatar";
-import type { Provider } from "@/lib/data";
+import type { Author } from "@/lib/data";
 import { ownerKey } from "@/lib/keys";
 import { cn } from "@/lib/utils";
 
 export type Filter = "all" | "active" | "starred" | "paused";
 export type Sort = "updated" | "name" | "oldest";
-
-export interface AuthorOption {
-  provider: Provider;
-  owner: string;
-  avatar: string | null;
-}
 
 interface ToolbarProps {
   query: string;
@@ -23,7 +17,7 @@ interface ToolbarProps {
   sort: Sort;
   onSortChange: (value: Sort) => void;
   counts: Record<Filter, number>;
-  authors: AuthorOption[];
+  authors: Author[];
   ownerFilter: string | null;
   onOwnerFilterChange: (key: string | null) => void;
 }
@@ -35,7 +29,13 @@ export const FILTERS: { value: Filter; label: string }[] = [
   { value: "paused", label: "维护" }
 ];
 
-const keyOf = (author: AuthorOption) => ownerKey(author.provider, author.owner);
+const chipClass = (active: boolean) =>
+  cn(
+    "inline-flex shrink-0 items-center rounded-full border px-3 py-1.5 text-xs whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
+    active
+      ? "border-ink/30 bg-card font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0_/_0.04)]"
+      : "border-border bg-card text-ink-3 hover:border-ink/20 hover:text-ink"
+  );
 
 export function Toolbar({
   query,
@@ -83,54 +83,37 @@ export function Toolbar({
               type="button"
               onClick={() => onFilterChange(item.value)}
               aria-pressed={active}
-              className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
-                active
-                  ? "border-ink/30 bg-card font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0_/_0.04)]"
-                  : "border-border bg-card text-ink-3 hover:border-ink/20 hover:text-ink"
-              )}
+              className={chipClass(active)}
             >
               {item.label}
-              <span className="tabular-nums opacity-60">{counts[item.value]}</span>
+              <span className="ml-1.5 tabular-nums opacity-60">{counts[item.value]}</span>
             </button>
           );
         })}
       </div>
 
       {authors.length > 1 && (
-        <div className="scrollbar-none -mx-1 flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto px-1 pb-0.5">
+        <div className="scrollbar-none -mx-1 flex min-w-0 max-w-full items-center gap-1.5 overflow-x-auto px-1 pb-0.5 text-xs">
           <button
             type="button"
             onClick={() => onOwnerFilterChange(null)}
             aria-pressed={ownerFilter === null}
-            className={cn(
-              "inline-flex shrink-0 items-center rounded-full border px-3 py-1.5 text-xs whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
-              ownerFilter === null
-                ? "border-ink/30 bg-card font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0_/_0.04)]"
-                : "border-border bg-card text-ink-3 hover:border-ink/20 hover:text-ink"
-            )}
+            className={chipClass(ownerFilter === null)}
           >
             全部作者
           </button>
           {authors.map((author) => {
-            const key = keyOf(author);
+            const key = ownerKey(author.provider, author.owner);
             const active = ownerFilter === key;
             return (
-              <button
+              <AuthorChip
                 key={key}
-                type="button"
+                provider={author.provider}
+                owner={author.owner}
+                avatar={author.avatar}
+                active={active}
                 onClick={() => onOwnerFilterChange(active ? null : key)}
-                aria-pressed={active}
-                className={cn(
-                  "inline-flex shrink-0 items-center gap-1.5 rounded-full border py-1 pl-1.5 pr-3 text-xs whitespace-nowrap transition-[color,background-color,border-color,transform] duration-150 active:scale-[0.97]",
-                  active
-                    ? "border-ink/30 bg-card font-medium text-ink shadow-[0_1px_2px_rgb(0_0_0_/_0.04)]"
-                    : "border-border bg-card text-ink-3 hover:border-ink/20 hover:text-ink"
-                )}
-              >
-                <AuthorAvatar src={author.avatar} name={author.owner} className="size-5 rounded-full" />
-                {author.owner}
-              </button>
+              />
             );
           })}
         </div>

@@ -3,11 +3,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ---------------------------------------------------------------
-   设计语言取自 usemagpie.ai：纯中性灰阶、黑底按钮、1px 细边框，
-   没有彩色渐变和堆叠阴影。变量名与其站点保持一致。
-   --------------------------------------------------------------- */
-
 :root {
   color-scheme: light;
 
@@ -17,12 +12,11 @@
   --bg-2: #f1f1f2;
   --ink: #111112;
   --ink-2: #4a4a50;
-  --ink-3: #85858c;
+  --ink-3: #6b6b73;
   --line: #e4e4e7;
   --code: #f4f4f5;
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 40px -12px rgba(0, 0, 0, 0.18);
 
-  /* shadcn 语义变量，全部指到上面的灰阶 */
   --background: var(--bg);
   --foreground: var(--ink);
   --card: #ffffff;
@@ -42,11 +36,6 @@
   --border: var(--line);
   --input: var(--line);
   --ring: var(--ink);
-  --chart-1: #111112;
-  --chart-2: #4a4a50;
-  --chart-3: #85858c;
-  --chart-4: #b9b9c0;
-  --chart-5: #e4e4e7;
 }
 
 .dark {
@@ -56,7 +45,7 @@
   --bg-2: #121214;
   --ink: #f2f2f3;
   --ink-2: #b3b3ba;
-  --ink-3: #7a7a82;
+  --ink-3: #85858d;
   --line: #26262a;
   --code: #151517;
   --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 20px 60px -20px rgba(0, 0, 0, 0.8);
@@ -80,11 +69,6 @@
   --border: var(--line);
   --input: var(--line);
   --ring: var(--ink);
-  --chart-1: #f2f2f3;
-  --chart-2: #b3b3ba;
-  --chart-3: #7a7a82;
-  --chart-4: #4a4a50;
-  --chart-5: #26262a;
 }
 
 @theme inline {
@@ -111,11 +95,6 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
 
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
@@ -144,7 +123,6 @@
     scroll-padding-top: 80px;
     scrollbar-width: thin;
     scrollbar-color: color-mix(in srgb, var(--ink) 16%, transparent) transparent;
-    /* 筛选栏展开/收起会改高度，关掉滚动锚定避免页面跟着跳 */
     overflow-anchor: none;
   }
 
@@ -159,7 +137,6 @@
     font: 16px/1.6 var(--font-sans);
   }
 
-  /* 中文标题不用西文那种大负字距，会挤在一起 */
   h1,
   h2,
   h3 {
@@ -198,7 +175,6 @@
   }
 }
 
-/* 参考站的标签：13px、加宽字距、灰、大写 */
 @utility eyebrow {
   font-size: 13px;
   line-height: 1.4;
@@ -208,7 +184,6 @@
   font-weight: 500;
 }
 
-/* 横向滚动的条（筛选 chip 等）永远不画滚动条 */
 @utility scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -217,7 +192,6 @@
   }
 }
 
-/* 参考站的 1px 分隔网格：靠 line 色做缝，卡片本身不带边框 */
 @utility hairline-grid {
   display: grid;
   gap: 1px;

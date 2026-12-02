@@ -1,4 +1,4 @@
-const KEYS = {
+export const storageKeys = {
   sources: "magpiehub:sources",
   sourcesSig: "magpiehub:sources-sig",
   stars: "magpiehub:stars",
@@ -21,8 +21,6 @@ export function writeJson(key: string, value: unknown) {
   } catch {
   }
 }
-
-export const storageKeys = KEYS;
 
 export function readStringArray(key: string): string[] {
   const value = readJson<unknown>(key, []);
