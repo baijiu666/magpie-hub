@@ -1,8 +1,6 @@
 {
   "title": "magpie hub",
   "heading": "公开仓库里的 magpie 插件",
-  "magpieVersion": "0.1.4812",
-  "magpieStableVersion": "0.1.4572",
   "sources": [
     {
       "provider": "github",
@@ -29,19 +27,13 @@
       "owner": "iJetLi"
     }
   ],
-  "include": [
-    "baijiu666/magpie-ShadowBot",
-    "ki11a-Conton/magpie-cloudbase"
-  ],
+  "include": [],
   "exclude": [
     "magpie",
     "magpie-hub",
     "magpie-registry",
     "magpie-plugin-scaffold",
-    "doubao-work-gateway",
-    "MYCF711/magpie-cloudbase",
-    "iJetLi/magpie-trustoken-auth",
-    "iJetLi/magpie-magicrew-auth"
+    "doubao-work-gateway"
   ],
   "liveOnLoad": false,
   "gateSeconds": 10,

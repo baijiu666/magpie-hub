@@ -1,6 +1,9 @@
 node_modules/
 dist/
 preview.log
+npm-debug.log*
 .DS_Store
 *.local
 public/data/.icons-next/
+public/data/**/*.tmp
+public/*.tmp
