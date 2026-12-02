@@ -38,6 +38,35 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "ki11a-Conton",
+      "repo": "magpie-cloudbase",
+      "host": "github.com",
+      "repoUrl": "https://github.com/ki11a-Conton/magpie-cloudbase",
+      "displayName": "magpie-cloudbase",
+      "description": "CloudBase gateway: an OpenAI-compatible endpoint you host yourself on WeChat CloudBase, with local prompt sanitizing",
+      "summary": "A magpie provider plugin for a CloudBase gateway you host yourself — an OpenAI-compatible endpoint on WeChat CloudBase (微信云开发).",
+      "version": "0.4.0",
+      "npmName": "@ki11a-conton/opencode-cloudbase-auth",
+      "providers": [
+        "cloudbase"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "cloudbase",
+        "magpie",
+        "magpie-plugin",
+        "opencode-plugin",
+        "wechat-cloudbase"
+      ],
+      "updatedAt": "2026-12-02T00:20:06Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-ki11a-Conton-magpie-cloudbase.png",
+      "install": "magpie plugin add github:ki11a-Conton/magpie-cloudbase"
+    },
+    {
+      "provider": "github",
       "owner": "baijiu666",
       "repo": "magpie-ShadowBot",
       "host": "github.com",
@@ -51,6 +80,7 @@
         "shadowbot"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-12-01T22:21:26Z",
@@ -73,6 +103,7 @@
         "croli"
       ],
       "paused": false,
+      "fork": false,
       "stars": 9,
       "topics": [
         "claude",
@@ -102,6 +133,7 @@
         "dumate"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "baidu",
@@ -115,34 +147,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
       "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
-    },
-    {
-      "provider": "github",
-      "owner": "ki11a-Conton",
-      "repo": "magpie-cloudbase",
-      "host": "github.com",
-      "repoUrl": "https://github.com/ki11a-Conton/magpie-cloudbase",
-      "displayName": "magpie-cloudbase",
-      "description": "CloudBase gateway: an OpenAI-compatible endpoint you host yourself on WeChat CloudBase, with local prompt sanitizing",
-      "summary": "A magpie provider plugin for a CloudBase gateway you host yourself — an OpenAI-compatible endpoint on WeChat CloudBase (微信云开发).",
-      "version": "0.4.0",
-      "npmName": "@ki11a-conton/opencode-cloudbase-auth",
-      "providers": [
-        "cloudbase"
-      ],
-      "paused": false,
-      "stars": 0,
-      "topics": [
-        "cloudbase",
-        "magpie",
-        "magpie-plugin",
-        "opencode-plugin",
-        "wechat-cloudbase"
-      ],
-      "updatedAt": "2026-12-01T15:33:54Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-ki11a-Conton-magpie-cloudbase.png",
-      "install": "magpie plugin add github:ki11a-Conton/magpie-cloudbase"
     },
     {
       "provider": "github",
@@ -160,6 +164,7 @@
         "codearts"
       ],
       "paused": false,
+      "fork": false,
       "stars": 12,
       "topics": [
         "agentarts",
@@ -191,6 +196,7 @@
         "loomy"
       ],
       "paused": false,
+      "fork": false,
       "stars": 9,
       "topics": [
         "iflytek",
@@ -222,6 +228,7 @@
         "musework"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie-plugin"
@@ -246,6 +253,7 @@
         "floatboat"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie-plugin"
@@ -270,6 +278,7 @@
         "mcloud"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie-plugin"
@@ -294,6 +303,7 @@
         "phanthycode"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie-plugin"
@@ -318,6 +328,7 @@
         "xiaoyiwork"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie",
@@ -345,6 +356,7 @@
         "agentone"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "agentone",
@@ -370,6 +382,7 @@
       "npmName": "magpie-capy",
       "providers": [],
       "paused": false,
+      "fork": false,
       "stars": 2,
       "topics": [],
       "updatedAt": "2026-11-30T18:27:31Z",
@@ -392,6 +405,7 @@
         "duckai"
       ],
       "paused": false,
+      "fork": false,
       "stars": 1,
       "topics": [
         "duckai",
@@ -419,6 +433,7 @@
         "teleagent"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-30T18:25:02Z",
@@ -441,6 +456,7 @@
         "freepi"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie-plugin"
@@ -465,6 +481,7 @@
         "qwenapp"
       ],
       "paused": false,
+      "fork": false,
       "stars": 6,
       "topics": [],
       "updatedAt": "2026-11-29T08:17:09Z",
@@ -487,6 +504,7 @@
         "trustoken"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-28T14:52:07Z",
@@ -507,6 +525,7 @@
       "npmName": "magpie-doubao-work",
       "providers": [],
       "paused": false,
+      "fork": false,
       "stars": 5,
       "topics": [
         "browser-login",
@@ -552,6 +571,7 @@
         "baizhi"
       ],
       "paused": false,
+      "fork": false,
       "stars": 10,
       "topics": [
         "magpie-plugin"
@@ -577,6 +597,7 @@
         "qwenwork-intl"
       ],
       "paused": false,
+      "fork": false,
       "stars": 1,
       "topics": [],
       "updatedAt": "2026-11-21T15:48:37Z",
@@ -599,6 +620,7 @@
         "dclaw"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "dclaw",
@@ -629,6 +651,7 @@
         "musework"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie",
@@ -659,6 +682,7 @@
         "marvis"
       ],
       "paused": true,
+      "fork": false,
       "stars": 42,
       "topics": [
         "deepseek",
@@ -687,6 +711,7 @@
         "alysis"
       ],
       "paused": false,
+      "fork": false,
       "stars": 20,
       "topics": [
         "alysis",
@@ -717,6 +742,7 @@
         "accio"
       ],
       "paused": true,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-14T06:48:40Z",
@@ -737,6 +763,7 @@
       "npmName": "workbuddy-pro",
       "providers": [],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-11T01:25:03+08:00",
@@ -759,6 +786,7 @@
         "phanthycode"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-09T09:11:25Z",
@@ -782,6 +810,7 @@
         "magicrew-intl"
       ],
       "paused": true,
+      "fork": false,
       "stars": 8,
       "topics": [
         "letsmagic",
@@ -814,6 +843,7 @@
         "workbuddy-ai"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "magpie",
@@ -842,6 +872,7 @@
         "cnb"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-04T17:22:14Z",
@@ -864,6 +895,7 @@
         "opc"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [
         "fiimeopc",
@@ -893,6 +925,7 @@
         "ima"
       ],
       "paused": false,
+      "fork": false,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-04T09:04:15Z",
@@ -915,6 +948,7 @@
         "duanyan"
       ],
       "paused": false,
+      "fork": true,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-04T09:00:20Z",
@@ -930,11 +964,12 @@
       "repoUrl": "https://github.com/iJetLi/magpie-Jet-Hub",
       "displayName": "magpie-Jet-Hub",
       "description": "把 deepseek-harness-codearts 插件本体（24 个 provider 的路由中枢）原样装进 magpie：内嵌 cordis 容器运行本体，复用其账号池、静默续期、积分选号与本地 OpenAI 兼容网关，凭据直接共用 DSH 的 .credentials.yaml，不依赖 DSH 进程",
-      "summary": "把 deepseek-harness-codearts 插件本体（24 个 provider 的路由中枢）原样装进 magpie：内嵌 cordis 容器运行本体，复用其账号池、静默续期、积分选号与本地 OpenAI 兼容网关，凭据直接共用 DSH 的 .credentials.yaml，不依赖 DSH 进程",
+      "summary": "把 deepseek-harness-codearts 插件本体装进 magpie。",
       "version": "1.0.0",
       "npmName": "magpie-jet-hub",
       "providers": [],
       "paused": false,
+      "fork": true,
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-10-28T04:51:54Z",
