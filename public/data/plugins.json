@@ -29,6 +29,11 @@
       "provider": "github",
       "owner": "iJetLi",
       "avatar": "data/authors/github-iJetLi.png"
+    },
+    {
+      "provider": "github",
+      "owner": "Betsy20",
+      "avatar": "data/authors/github-Betsy20.png"
     }
   ],
   "magpie": {
@@ -42,11 +47,11 @@
       "repo": "magpie-cloudbase",
       "host": "github.com",
       "repoUrl": "https://github.com/ki11a-Conton/magpie-cloudbase",
-      "displayName": "magpie-cloudbase",
+      "displayName": "微信云开发 CloudBase",
       "description": "CloudBase gateway: an OpenAI-compatible endpoint you host yourself on WeChat CloudBase, with local prompt sanitizing",
       "summary": "A magpie provider plugin for a CloudBase gateway you host yourself — an OpenAI-compatible endpoint on WeChat CloudBase (微信云开发).",
-      "version": "0.4.2",
-      "npmName": "@ki11a-conton/opencode-cloudbase-auth",
+      "version": "0.7.0",
+      "npmName": "@ki11a-conton/magpie-cloudbase",
       "providers": [
         "cloudbase"
       ],
@@ -60,10 +65,40 @@
         "opencode-plugin",
         "wechat-cloudbase"
       ],
-      "updatedAt": "2026-12-02T00:20:06Z",
+      "updatedAt": "2026-12-02T10:23:35Z",
       "npmVersion": null,
       "icon": "data/icons/github-ki11a-Conton-magpie-cloudbase.png",
       "install": "magpie plugin add github:ki11a-Conton/magpie-cloudbase"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-dumate-plus",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
+      "displayName": "百度搭子 DuMate",
+      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
+      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
+      "version": "0.1.10",
+      "npmName": "magpie-dumate-plus",
+      "providers": [
+        "dumate"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 3,
+      "topics": [
+        "baidu",
+        "dumate",
+        "magpie-plugin",
+        "opencode",
+        "plugin",
+        "provider"
+      ],
+      "updatedAt": "2026-12-02T07:31:23Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
+      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -117,36 +152,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-croli.png",
       "install": "magpie plugin add github:MYCF711/magpie-croli"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-dumate-plus",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
-      "displayName": "百度搭子 DuMate",
-      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
-      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.6",
-      "npmName": "magpie-dumate-plus",
-      "providers": [
-        "dumate"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 1,
-      "topics": [
-        "baidu",
-        "dumate",
-        "magpie-plugin",
-        "opencode",
-        "plugin",
-        "provider"
-      ],
-      "updatedAt": "2026-12-01T16:21:13Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
-      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -468,6 +473,29 @@
     },
     {
       "provider": "github",
+      "owner": "Betsy20",
+      "repo": "magpie-Jet-Hub",
+      "host": "github.com",
+      "repoUrl": "https://github.com/Betsy20/magpie-Jet-Hub",
+      "displayName": "magpie-Jet-Hub",
+      "description": "把 deepseek-harness-codearts 插件本体（32 个 provider 的路由中枢）原样装进 magpie：内嵌 cordis 容器运行本体，复用其账号池、静默续期、积分选号与本地 OpenAI 兼容网关，凭据直接共用 DSH 的 .credentials.yaml，不依赖 DSH 进程",
+      "summary": "把 deepseek-harness-codearts 插件本体装进 magpie。装上之后，magpie 的供应商列表里会多出 32 家 AI 编码渠道，用的是你在 DSH 里已经登录好的那批账号 —— 不需要重新登录，也不需要复制凭据。",
+      "version": "1.0.0",
+      "npmName": "magpie-jet-hub",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 17,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-11-29T23:30:03Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-Betsy20-magpie-Jet-Hub.png",
+      "install": "magpie plugin add github:Betsy20/magpie-Jet-Hub"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-qwenapp",
       "host": "github.com",
@@ -683,7 +711,7 @@
       ],
       "paused": true,
       "fork": false,
-      "stars": 42,
+      "stars": 41,
       "topics": [
         "deepseek",
         "magpie-plugin",
@@ -712,7 +740,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 20,
+      "stars": 21,
       "topics": [
         "alysis",
         "magpie",
@@ -811,7 +839,7 @@
       ],
       "paused": true,
       "fork": false,
-      "stars": 8,
+      "stars": 7,
       "topics": [
         "letsmagic",
         "magicrew",
@@ -955,27 +983,6 @@
       "npmVersion": "0.3.1",
       "icon": "data/icons/github-MYCF711-magpie-intern-ai.png",
       "install": "magpie plugin add github:MYCF711/magpie-intern-ai"
-    },
-    {
-      "provider": "github",
-      "owner": "iJetLi",
-      "repo": "magpie-Jet-Hub",
-      "host": "github.com",
-      "repoUrl": "https://github.com/iJetLi/magpie-Jet-Hub",
-      "displayName": "magpie-Jet-Hub",
-      "description": "把 deepseek-harness-codearts 插件本体（24 个 provider 的路由中枢）原样装进 magpie：内嵌 cordis 容器运行本体，复用其账号池、静默续期、积分选号与本地 OpenAI 兼容网关，凭据直接共用 DSH 的 .credentials.yaml，不依赖 DSH 进程",
-      "summary": "把 deepseek-harness-codearts 插件本体装进 magpie。",
-      "version": "1.0.0",
-      "npmName": "magpie-jet-hub",
-      "providers": [],
-      "paused": false,
-      "fork": true,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-10-28T04:51:54Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-iJetLi-magpie-Jet-Hub.png",
-      "install": "magpie plugin add github:iJetLi/magpie-Jet-Hub"
     }
   ]
 }
