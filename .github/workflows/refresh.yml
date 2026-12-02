@@ -4,16 +4,29 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "允许插件数量大幅下降（MAGPIE_FORCE=1）"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
   actions: write
 
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
@@ -25,24 +38,43 @@ jobs:
       - run: npm run data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MAGPIE_FORCE: ${{ inputs.force && '1' || '' }}
 
       - name: Commit snapshot
         id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data
+          git add public/data public/owner.png
           if git diff --staged --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "数据没有变化"
-          else
-            git commit -m "chore: refresh plugin data"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          git commit -m "chore: refresh plugin data"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            if [ "$attempt" = "3" ]; then
+              echo "推送失败" >&2
+              exit 1
+            fi
+            git pull --rebase --autostash -X theirs origin main
+          done
 
       - name: Deploy pages
         if: steps.commit.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
+        run: |
+          for attempt in 1 2 3; do
+            if gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main; then
+              exit 0
+            fi
+            if [ "$attempt" = "3" ]; then
+              exit 1
+            fi
+            sleep 10
+          done
