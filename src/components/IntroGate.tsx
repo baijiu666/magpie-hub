@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { AppWindow, ArrowRight, Copy } from "lucide-react";
+import { AppWindow, ArrowRight, ArrowUpRight, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { copyWithToast } from "@/lib/clipboard";
@@ -43,6 +43,11 @@ function buildPrompt(sample?: Plugin) {
 帮我看看是怎么回事。如果确认是插件本身的问题，请直接给作者提 issue 或 PR。`;
 }
 
+const QQ_GROUP_URL =
+  "https://qun.qq.com/universal-share/share?ac=1&authKey=7cguHnrscYonZKJI1Kln8CpxK62Ma44x%2F6jDvino2jDy5CwtPFlXuKp3i9cfisRA&busi_data=eyJncm91cENvZGUiOiI0NTExMjk0NzkiLCJ0b2tlbiI6IlZxUWtnb3BZY1c5d09WTjNNSlJ4K0NHMlVqYUE1K1g1Y3c5bEFFYnlkTnRSL3FWRmVJTFZKbDEvQ3hBVXA2WGsiLCJ1aW4iOiIzMzgwNTUzMTQyIn0%3D&data=MH1Kea-GFCBP__71JCtckZ2r7sCZqIUbLoFOqZn92UbcQXyR3p1y6aT_yM4QrvYihOBs4Y7b-cEnHdDy2WbX1Q&svctype=4&tempid=h5_group_info";
+const QQ_GROUP_NAME = "赛博鸡蛋孵化场｜magpie-provider";
+const QQ_GROUP_IMAGE = "img/qq-group.jpg";
+
 interface IntroGateProps {
   seconds: number;
   sample?: Plugin;
@@ -65,12 +70,18 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
   const rootRef = useRef<HTMLDivElement>(null);
   const prompt = buildPrompt(sample);
   const install = sample?.install ?? "magpie plugin add github:<作者>/<仓库>";
+  const qqImage = new URL(QQ_GROUP_IMAGE, document.baseURI).href;
   const onNpm = Boolean(sample?.npmVersion);
   const hasSample = Boolean(sample);
 
   const enter = useCallback(() => {
     setOpen(false);
     markSeen();
+  }, []);
+
+  const copyOnClick = useCallback((text: string, message: string) => {
+    if (window.getSelection()?.toString().trim()) return;
+    copyWithToast(text, message);
   }, []);
 
   function installNow() {
@@ -164,7 +175,19 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                 <section className="space-y-2">
                   <p className="text-sm font-medium">1 · 复制指令直接安装</p>
                   <div className="flex items-start gap-2">
-                    <code className="scrollbar-none min-w-0 flex-1 overflow-x-auto rounded-lg border bg-code px-2.5 py-2 font-mono text-[11.5px] leading-relaxed whitespace-nowrap text-ink-2">
+                    <code
+                      role="button"
+                      tabIndex={0}
+                      title="点击复制"
+                      aria-label="复制安装命令"
+                      onClick={() => copyOnClick(install, "安装命令已复制")}
+                      onKeyDown={(event) => {
+                        if (event.key !== "Enter" && event.key !== " ") return;
+                        event.preventDefault();
+                        copyOnClick(install, "安装命令已复制");
+                      }}
+                      className="scrollbar-none min-w-0 flex-1 cursor-pointer overflow-x-auto rounded-lg border bg-code px-2.5 py-2 font-mono text-[11.5px] leading-relaxed whitespace-nowrap text-ink-2 transition-colors hover:border-ink/25"
+                    >
                       {install}
                     </code>
                     <Button
@@ -202,7 +225,19 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                 <section className="space-y-2">
                   <p className="text-sm font-medium">2 · 遇到问题，直接把这段发给你的 AI</p>
                   <div className="relative">
-                    <pre className="max-h-[34dvh] overflow-auto rounded-lg border bg-bg-2 p-3 pr-12 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-wrap">
+                    <pre
+                      role="button"
+                      tabIndex={0}
+                      title="点击复制"
+                      aria-label="复制问题描述"
+                      onClick={() => copyOnClick(prompt, "问题描述已复制")}
+                      onKeyDown={(event) => {
+                        if (event.key !== "Enter" && event.key !== " ") return;
+                        event.preventDefault();
+                        copyOnClick(prompt, "问题描述已复制");
+                      }}
+                      className="max-h-[34dvh] cursor-pointer overflow-auto rounded-lg border bg-bg-2 p-3 pr-12 font-mono text-[11.5px] leading-relaxed break-words whitespace-pre-wrap transition-colors hover:border-ink/25"
+                    >
                       {prompt}
                     </pre>
                     <Tooltip>
@@ -221,6 +256,34 @@ export function IntroGate({ seconds, sample, canOpenInMagpie }: IntroGateProps) 
                       <TooltipContent>复制这段</TooltipContent>
                     </Tooltip>
                   </div>
+                </section>
+
+                <section className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium">3 · 加入交流群</p>
+                    <a
+                      href={QQ_GROUP_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center gap-0.5 text-xs font-medium text-ink-2 transition-colors hover:text-ink"
+                    >
+                      直接加入群聊
+                      <ArrowUpRight className="size-3.5" />
+                    </a>
+                  </div>
+                  <a
+                    href={qqImage}
+                    download="magpie-qq-group.jpg"
+                    className="inline-block rounded-lg border bg-white p-1 transition-opacity hover:opacity-90"
+                    aria-label="保存 QQ 群二维码"
+                    title="点击保存二维码"
+                  >
+                    <img
+                      src={qqImage}
+                      alt={`${QQ_GROUP_NAME} QQ 群二维码`}
+                      className="w-[180px] rounded-md"
+                    />
+                  </a>
                 </section>
               </div>
 
