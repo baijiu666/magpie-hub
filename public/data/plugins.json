@@ -43,6 +43,61 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-mCloud",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
+      "displayName": "移动云盘灵犀",
+      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
+      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
+      "version": "0.1.16",
+      "npmName": "@baijiu666/magpie-mcloud",
+      "providers": [
+        "mcloud"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-02T23:16:41Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
+      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-dumate-plus",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
+      "displayName": "百度搭子 DuMate",
+      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
+      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
+      "version": "0.1.30",
+      "npmName": "magpie-dumate-plus",
+      "providers": [
+        "dumate"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 4,
+      "topics": [
+        "baidu",
+        "dumate",
+        "magpie-plugin",
+        "opencode",
+        "plugin",
+        "provider"
+      ],
+      "updatedAt": "2026-12-02T22:35:05Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
+      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
+    },
+    {
+      "provider": "github",
       "owner": "ki11a-Conton",
       "repo": "magpie-cloudbase",
       "host": "github.com",
@@ -50,7 +105,7 @@
       "displayName": "微信云开发 CloudBase",
       "description": "CloudBase gateway: an OpenAI-compatible endpoint you host yourself on WeChat CloudBase, with local prompt sanitizing",
       "summary": "A magpie provider plugin for a CloudBase gateway you host yourself — an OpenAI-compatible endpoint on WeChat CloudBase (微信云开发).",
-      "version": "0.7.0",
+      "version": "0.8.1",
       "npmName": "@ki11a-conton/magpie-cloudbase",
       "providers": [
         "cloudbase"
@@ -65,40 +120,10 @@
         "opencode-plugin",
         "wechat-cloudbase"
       ],
-      "updatedAt": "2026-12-02T10:23:35Z",
+      "updatedAt": "2026-12-02T15:22:39Z",
       "npmVersion": null,
       "icon": "data/icons/github-ki11a-Conton-magpie-cloudbase.png",
       "install": "magpie plugin add github:ki11a-Conton/magpie-cloudbase"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-dumate-plus",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
-      "displayName": "百度搭子 DuMate",
-      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
-      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.10",
-      "npmName": "magpie-dumate-plus",
-      "providers": [
-        "dumate"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 3,
-      "topics": [
-        "baidu",
-        "dumate",
-        "magpie-plugin",
-        "opencode",
-        "plugin",
-        "provider"
-      ],
-      "updatedAt": "2026-12-02T07:31:23Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
-      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -202,7 +227,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 9,
+      "stars": 10,
       "topics": [
         "iflytek",
         "loomy",
@@ -234,7 +259,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 0,
+      "stars": 1,
       "topics": [
         "magpie-plugin"
       ],
@@ -267,31 +292,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
       "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-mCloud",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
-      "displayName": "移动云盘灵犀",
-      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
-      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
-      "version": "0.1.13",
-      "npmName": "@baijiu666/magpie-mcloud",
-      "providers": [
-        "mcloud"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-01T11:58:29Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
-      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
     },
     {
       "provider": "github",
@@ -954,7 +954,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 0,
+      "stars": 1,
       "topics": [],
       "updatedAt": "2026-11-04T09:04:15Z",
       "npmVersion": "0.3.2",
