@@ -44,13 +44,68 @@
     {
       "provider": "github",
       "owner": "baijiu666",
+      "repo": "magpie-ShadowBot",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-ShadowBot",
+      "displayName": "影刀 ShadowBot",
+      "description": "magpie provider for 影刀 ShadowBot（影刀 RPA）：直连 api.winrobot360.com 的六个云端模型，聊天不需要桌面端。支持浏览器登录与从本机导入，账号名与套餐来自 /api/v1/user/info/rich。",
+      "summary": "影刀 ShadowBot 云端那 6 个模型，magpie 可以直接调用：对话请求发往 https://api.winrobot360.com，桌面端装不装都行。真正会碰本机文件的只有「从本机导入」—— 它读 127.0.0.1:42500 上的桌面端账号接口，以及 ShadowBot 的数据目录。",
+      "version": "0.10.1",
+      "npmName": "@baijiu666/magpie-shadowbot",
+      "providers": [
+        "shadowbot"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-04T03:19:48Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-ShadowBot.png",
+      "install": "magpie plugin add github:baijiu666/magpie-ShadowBot"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-loomy-auth",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-loomy-auth",
+      "displayName": "讯飞 Loomy",
+      "description": "讯飞 Loomy (iFlytek) for magpie: network-only sign-in (SMS / pasted session, no official client required), the official chat request reproduced header-for-header (including opencode's x-session-affinity), no injected system prompt, hardened credential handling, and the daily/permanent/team credit pools reported the way the host routes them.",
+      "summary": "讯飞 Loomy：纯网络登录（短信 / 粘贴 session），不依赖官方客户端；聊天请求逐头复刻官方；不注入系统提示词；凭据脱敏与上游白名单加固；今日池 / 永久池 / 团队池按宿主路由语义上报。",
+      "version": "0.1.40",
+      "npmName": "magpie-plugin-loomy-auth",
+      "providers": [
+        "loomy"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 10,
+      "topics": [
+        "iflytek",
+        "loomy",
+        "magpie",
+        "magpie-plugin",
+        "opencode",
+        "opencode-plugin",
+        "provider",
+        "xunfei"
+      ],
+      "updatedAt": "2026-12-04T02:29:16Z",
+      "npmVersion": "0.1.40",
+      "icon": "data/icons/github-MYCF711-magpie-loomy-auth.png",
+      "install": "magpie plugin add github:MYCF711/magpie-loomy-auth"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
       "repo": "magpie-mCloud",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
       "displayName": "移动云盘灵犀",
       "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
       "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
-      "version": "0.1.16",
+      "version": "0.1.18",
       "npmName": "@baijiu666/magpie-mcloud",
       "providers": [
         "mcloud"
@@ -61,10 +116,43 @@
       "topics": [
         "magpie-plugin"
       ],
-      "updatedAt": "2026-12-02T23:16:41Z",
+      "updatedAt": "2026-12-03T15:48:09Z",
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
       "install": "magpie plugin add github:baijiu666/magpie-mCloud"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-officeace",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
+      "displayName": "华为云 HUAWEI",
+      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
+      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
+      "version": "0.3.8",
+      "npmName": "magpie-officeace",
+      "providers": [
+        "officeace",
+        "codearts"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 12,
+      "topics": [
+        "agentarts",
+        "huawei",
+        "maas",
+        "magpie",
+        "magpie-plugin",
+        "officeace",
+        "opencode",
+        "opencode-plugin"
+      ],
+      "updatedAt": "2026-12-03T15:12:50Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
+      "install": "magpie plugin add github:MYCF711/magpie-officeace"
     },
     {
       "provider": "github",
@@ -75,7 +163,7 @@
       "displayName": "百度搭子 DuMate",
       "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
       "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.30",
+      "version": "0.1.32",
       "npmName": "magpie-dumate-plus",
       "providers": [
         "dumate"
@@ -91,7 +179,7 @@
         "plugin",
         "provider"
       ],
-      "updatedAt": "2026-12-02T22:35:05Z",
+      "updatedAt": "2026-12-03T12:54:51Z",
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
       "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
@@ -127,29 +215,6 @@
     },
     {
       "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-ShadowBot",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-ShadowBot",
-      "displayName": "影刀 ShadowBot",
-      "description": "magpie provider for 影刀 ShadowBot（影刀 RPA）：直连 api.winrobot360.com 的六个云端模型，聊天不需要桌面端。支持浏览器登录与从本机导入，账号名与套餐来自 /api/v1/user/info/rich。",
-      "summary": "把影刀 ShadowBot 云端内置的六个模型接进 magpie。聊天直连 https://api.winrobot360.com，不需要 ShadowBot 桌面端。只有「从本机导入」会读取本机 127.0.0.1:42500 的桌面端账号接口与 ShadowBot 数据目录。",
-      "version": "0.9.0",
-      "npmName": "@baijiu666/magpie-shadowbot",
-      "providers": [
-        "shadowbot"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-01T22:21:26Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-ShadowBot.png",
-      "install": "magpie plugin add github:baijiu666/magpie-ShadowBot"
-    },
-    {
-      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-croli",
       "host": "github.com",
@@ -164,7 +229,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 9,
+      "stars": 12,
       "topics": [
         "claude",
         "croli",
@@ -177,71 +242,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-croli.png",
       "install": "magpie plugin add github:MYCF711/magpie-croli"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-officeace",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
-      "displayName": "华为云 HUAWEI",
-      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
-      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
-      "version": "0.3.7",
-      "npmName": "magpie-officeace",
-      "providers": [
-        "officeace",
-        "codearts"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 12,
-      "topics": [
-        "agentarts",
-        "huawei",
-        "maas",
-        "magpie",
-        "magpie-plugin",
-        "officeace",
-        "opencode",
-        "opencode-plugin"
-      ],
-      "updatedAt": "2026-12-01T15:07:26Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
-      "install": "magpie plugin add github:MYCF711/magpie-officeace"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-loomy-auth",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-loomy-auth",
-      "displayName": "讯飞 Loomy",
-      "description": "讯飞 Loomy (iFlytek) for magpie: network-only sign-in (SMS / pasted session, no official client required), the official chat request reproduced header-for-header (including opencode's x-session-affinity), no injected system prompt, hardened credential handling, and the daily/permanent/team credit pools reported the way the host routes them.",
-      "summary": "讯飞 Loomy：纯网络登录（短信 / 粘贴 session），不依赖官方客户端；聊天请求逐头复刻官方；不注入系统提示词；凭据脱敏与上游白名单加固；今日池 / 永久池 / 团队池按宿主路由语义上报。",
-      "version": "0.1.37",
-      "npmName": "magpie-plugin-loomy-auth",
-      "providers": [
-        "loomy"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 10,
-      "topics": [
-        "iflytek",
-        "loomy",
-        "magpie",
-        "magpie-plugin",
-        "opencode",
-        "opencode-plugin",
-        "provider",
-        "xunfei"
-      ],
-      "updatedAt": "2026-12-01T14:08:44Z",
-      "npmVersion": "0.1.37",
-      "icon": "data/icons/github-MYCF711-magpie-loomy-auth.png",
-      "install": "magpie plugin add github:MYCF711/magpie-loomy-auth"
     },
     {
       "provider": "github",
