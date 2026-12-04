@@ -43,24 +43,33 @@
   "plugins": [
     {
       "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-yuankongai",
+      "owner": "MYCF711",
+      "repo": "magpie-dumate-plus",
       "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
-      "displayName": "元空 AI",
-      "description": "magpie provider plugin for ChatExcel — browser login and local import, OpenAI-compatible chat completions.",
-      "summary": "把元空AI 的两条产品线接进 magpie。",
-      "version": "0.2.4",
-      "npmName": "magpie-yuankongai",
-      "providers": [],
+      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
+      "displayName": "百度搭子 DuMate",
+      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
+      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
+      "version": "0.1.33",
+      "npmName": "magpie-dumate-plus",
+      "providers": [
+        "dumate"
+      ],
       "paused": false,
       "fork": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-04T13:56:07Z",
+      "stars": 6,
+      "topics": [
+        "baidu",
+        "dumate",
+        "magpie-plugin",
+        "opencode",
+        "plugin",
+        "provider"
+      ],
+      "updatedAt": "2026-12-04T16:33:32Z",
       "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
-      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
+      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
+      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -71,7 +80,7 @@
       "displayName": "爱派 AiPy",
       "description": "Trustoken / AiPy for magpie — phone-code sign-in, the account's live model list, 灵石 balance, auto check-in and daily-task rewards. DeepSeek / Qwen / GLM / Doubao / Kimi / Hunyuan.",
       "summary": "用手机号验证码登录 爱派 AiPy，自动签到、领每日任务灵石、滚动邀请码，模型目录按账号实时拉取。",
-      "version": "0.4.12",
+      "version": "0.4.13",
       "npmName": "magpie-trustoken-auth",
       "providers": [
         "trustoken"
@@ -80,10 +89,52 @@
       "fork": false,
       "stars": 0,
       "topics": [],
-      "updatedAt": "2026-12-04T07:29:02Z",
+      "updatedAt": "2026-12-04T15:13:32Z",
       "npmVersion": "0.4.11",
       "icon": "data/icons/github-MYCF711-magpie-trustoken-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-trustoken-auth"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-yuankongai",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
+      "displayName": "元空 AI",
+      "description": "magpie provider plugin for ChatExcel — browser login and local import, OpenAI-compatible chat completions.",
+      "summary": "把元空AI 的两条产品线接进 magpie。",
+      "version": "0.2.5",
+      "npmName": "magpie-yuankongai",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-04T14:54:45Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
+      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-design",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-design",
+      "displayName": "堆友 D.DESIGN",
+      "description": "magpie provider plugin for 堆友 D.DESIGN — browser cookie login, OpenAI-compatible agent chat.",
+      "summary": "把堆友 Agent 的模型接进 magpie。只支持浏览器登录。",
+      "version": "0.3.1",
+      "npmName": "magpie-design",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-04T14:54:25Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-design.png",
+      "install": "magpie plugin add github:baijiu666/magpie-design"
     },
     {
       "provider": "github",
@@ -197,36 +248,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-MYCF711-magpie-officeace.png",
       "install": "magpie plugin add github:MYCF711/magpie-officeace"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-dumate-plus",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
-      "displayName": "百度搭子 DuMate",
-      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
-      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.32",
-      "npmName": "magpie-dumate-plus",
-      "providers": [
-        "dumate"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 6,
-      "topics": [
-        "baidu",
-        "dumate",
-        "magpie-plugin",
-        "opencode",
-        "plugin",
-        "provider"
-      ],
-      "updatedAt": "2026-12-03T12:54:51Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
-      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -761,7 +782,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 21,
+      "stars": 22,
       "topics": [
         "alysis",
         "magpie",
