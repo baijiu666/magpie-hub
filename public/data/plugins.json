@@ -44,6 +44,64 @@
     {
       "provider": "github",
       "owner": "baijiu666",
+      "repo": "magpie-mCloud",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
+      "displayName": "移动云盘灵犀",
+      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
+      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
+      "version": "0.1.19",
+      "npmName": "@baijiu666/magpie-mcloud",
+      "providers": [
+        "mcloud"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-05T11:06:24Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
+      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-officeace",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
+      "displayName": "华为云 HUAWEI",
+      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
+      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
+      "version": "0.3.9",
+      "npmName": "magpie-officeace",
+      "providers": [
+        "officeace",
+        "codearts"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 13,
+      "topics": [
+        "agentarts",
+        "huawei",
+        "maas",
+        "magpie",
+        "magpie-plugin",
+        "officeace",
+        "opencode",
+        "opencode-plugin"
+      ],
+      "updatedAt": "2026-12-05T07:41:51Z",
+      "npmVersion": "0.3.8",
+      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
+      "install": "magpie plugin add github:MYCF711/magpie-officeace"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
       "repo": "magpie-xiaoyiwork",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
@@ -83,10 +141,10 @@
       "providers": [],
       "paused": false,
       "fork": false,
-      "stars": 0,
+      "stars": 5,
       "topics": [],
       "updatedAt": "2026-12-05T02:03:46Z",
-      "npmVersion": "0.2.6",
+      "npmVersion": "0.2.7",
       "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
       "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
     },
@@ -107,7 +165,7 @@
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-12-05T01:13:30Z",
-      "npmVersion": "0.3.3",
+      "npmVersion": "0.3.4",
       "icon": "data/icons/github-baijiu666-magpie-design.png",
       "install": "magpie plugin add github:baijiu666/magpie-design"
     },
@@ -218,64 +276,6 @@
       "npmVersion": "0.1.40",
       "icon": "data/icons/github-MYCF711-magpie-loomy-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-loomy-auth"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-mCloud",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-mCloud",
-      "displayName": "移动云盘灵犀",
-      "description": "magpie provider for 中国移动云盘「灵犀」AI：一条 Basic 令牌即可用，流式对话、深度思考/联网开关、工具调用（提示词约定 + 标准 tool_calls）。",
-      "summary": "把中国移动云盘「灵犀」接进 magpie：浏览器登录后即可对话、调用工具、发送图片和文档。",
-      "version": "0.1.18",
-      "npmName": "@baijiu666/magpie-mcloud",
-      "providers": [
-        "mcloud"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-03T15:48:09Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-mCloud.png",
-      "install": "magpie plugin add github:baijiu666/magpie-mCloud"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-officeace",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-officeace",
-      "displayName": "华为云 HUAWEI",
-      "description": "Huawei Cloud for magpie: OfficeAce (果办) and CodeArts (码道) in one package — OAuth sign-in, live models, credit windows, daily check-in and CodeArts invitations.",
-      "summary": "非官方：一个包接华为云两个 provider —— 果办 OfficeAce（可计费模型、实时倍率、积分、每日签到）与码道 CodeArts（编码模型、每日签到、最新/首选账号自动邀请）。",
-      "version": "0.3.8",
-      "npmName": "magpie-officeace",
-      "providers": [
-        "officeace",
-        "codearts"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 13,
-      "topics": [
-        "agentarts",
-        "huawei",
-        "maas",
-        "magpie",
-        "magpie-plugin",
-        "officeace",
-        "opencode",
-        "opencode-plugin"
-      ],
-      "updatedAt": "2026-12-03T15:12:50Z",
-      "npmVersion": "0.3.8",
-      "icon": "data/icons/github-MYCF711-magpie-officeace.png",
-      "install": "magpie plugin add github:MYCF711/magpie-officeace"
     },
     {
       "provider": "github",
@@ -575,7 +575,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 7,
+      "stars": 8,
       "topics": [],
       "updatedAt": "2026-11-29T08:17:09Z",
       "npmVersion": null,
