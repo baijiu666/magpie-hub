@@ -43,6 +43,137 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-monkeycode",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-monkeycode",
+      "displayName": "MonkeyCode 与百智云",
+      "description": "MonkeyCode 国内站 / 国际站 + 百智云 magpie 插件：百智云「本机导入」「浏览器登录」成功后自动开通并写入国内 MonkeyCode（后台执行、失败不影响百智云登录、按 uid 去重）；百智云只保留这两条登录路，国内站只认百智云身份，国际站独立（API Key / 账号密码 / 本机导入 / 浏览器）；支持双方邀请码、网关签名与「每日额度 / 积分」计费标识。",
+      "summary": "签入 MonkeyCode 国内站、国际站与百智云，把它们的模型提供给 magpie 里的每个 agent。「从本机客户端导入」或「浏览器登录」成功后，会在后台用同一个百智云身份自动开通并写入国内 MonkeyCode —— 不用点第二次；后台失败不影响百智云登录；按 uid 去重、写入后回读确认、账号库读不出来就一个字节都不写。百智云只保留这两条登录路，国内站只认百智云身份，国际站保持独立（API Key / 账号密码 / 本机导入 / 浏览器）。支持双方的邀请码、网关请求签名，以及按模型标注「每日额度 / 积分」的计费口径。MonkeyCode 两站支持每日签到；百智云按量扣积分，没有每日 token 池。平台自 2026-11-11 起不再给基础用户发每日赠送额度：这类账号如实显示「平台未发放」并全部按积分计费，专业版 / 期间版额度不受影响。",
+      "version": "0.2.48",
+      "npmName": "magpie-monkeycode",
+      "providers": [
+        "monkeycode",
+        "monkeycodeintl",
+        "baizhi"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 10,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-05T18:23:38Z",
+      "npmVersion": "0.2.47",
+      "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
+      "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-croli",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-croli",
+      "displayName": "Croli 免费模型 Croli Free Models",
+      "description": "Expose the verified Croli gateway models through magpie with native API-key passthrough, device signing for Croli free models, and no official-client prompt injection.",
+      "summary": "magpie 里的 Croli 供应商：支持免费模型的设备签名、登录自动续期，另有积分、每日签到与邀请链接。本机登录过 Croli 客户端后，模型可直接调用。",
+      "version": "0.1.12",
+      "npmName": "magpie-croli",
+      "providers": [
+        "croli"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 13,
+      "topics": [
+        "claude",
+        "croli",
+        "deepseek",
+        "magpie",
+        "magpie-plugin",
+        "opencode"
+      ],
+      "updatedAt": "2026-12-05T18:06:41Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-croli.png",
+      "install": "magpie plugin add github:MYCF711/magpie-croli"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-ima-local-auth",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-ima-local-auth",
+      "displayName": "ima (local client)",
+      "description": "magpie / OpenCode provider plugin for the ima.copilot desktop app: its free DeepSeek and Tencent HY models, imported from the client already signed in on this machine, without pasting cookies.",
+      "summary": "把本机已登录的 ima.copilot 客户端里的 DeepSeek / Tencent HY 免费模型接进 magpie，不用粘贴 cookie。",
+      "version": "0.3.4",
+      "npmName": "magpie-ima-local-auth",
+      "providers": [
+        "ima"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 1,
+      "topics": [],
+      "updatedAt": "2026-12-05T17:55:46Z",
+      "npmVersion": "0.3.4",
+      "icon": "data/icons/github-MYCF711-magpie-ima-local-auth.png",
+      "install": "magpie plugin add github:MYCF711/magpie-ima-local-auth"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-yuankongai",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
+      "displayName": "元空 AI",
+      "description": "magpie providers for 元空 AI: ChatExcel and E2Sci — browser login, OpenAI-compatible chat completions.",
+      "summary": "把元空AI 的两条产品线接进 magpie。",
+      "version": "0.2.8",
+      "npmName": "magpie-yuankongai",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 12,
+      "topics": [],
+      "updatedAt": "2026-12-05T17:02:24Z",
+      "npmVersion": "0.2.7",
+      "icon": null,
+      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-dumate-plus",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
+      "displayName": "百度搭子 DuMate",
+      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
+      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
+      "version": "0.1.34",
+      "npmName": "magpie-dumate-plus",
+      "providers": [
+        "dumate"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 7,
+      "topics": [
+        "baidu",
+        "dumate",
+        "magpie-plugin",
+        "opencode",
+        "plugin",
+        "provider"
+      ],
+      "updatedAt": "2026-12-05T16:48:00Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
+      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
+    },
+    {
+      "provider": "github",
       "owner": "baijiu666",
       "repo": "magpie-mCloud",
       "host": "github.com",
@@ -57,7 +188,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 0,
+      "stars": 1,
       "topics": [
         "magpie-plugin"
       ],
@@ -83,7 +214,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 13,
+      "stars": 14,
       "topics": [
         "agentarts",
         "huawei",
@@ -130,27 +261,6 @@
     {
       "provider": "github",
       "owner": "baijiu666",
-      "repo": "magpie-yuankongai",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
-      "displayName": "元空 AI",
-      "description": "magpie providers for 元空 AI: ChatExcel and E2Sci — browser login, OpenAI-compatible chat completions.",
-      "summary": "把元空AI 的两条产品线接进 magpie。",
-      "version": "0.2.7",
-      "npmName": "magpie-yuankongai",
-      "providers": [],
-      "paused": false,
-      "fork": false,
-      "stars": 5,
-      "topics": [],
-      "updatedAt": "2026-12-05T02:03:46Z",
-      "npmVersion": "0.2.7",
-      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
-      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
       "repo": "magpie-design",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-design",
@@ -168,36 +278,6 @@
       "npmVersion": "0.3.4",
       "icon": "data/icons/github-baijiu666-magpie-design.png",
       "install": "magpie plugin add github:baijiu666/magpie-design"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-dumate-plus",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-dumate-plus",
-      "displayName": "百度搭子 DuMate",
-      "description": "magpie / OpenCode provider plugin for Baidu DuMate (百度搭子): desktop-client cookie import, gateway chat with reasoning mapping, live model catalog, points quota and daily check-in.",
-      "summary": "复用百度搭子桌面客户端登录态；聊天模型、积分额度与每日签到。",
-      "version": "0.1.33",
-      "npmName": "magpie-dumate-plus",
-      "providers": [
-        "dumate"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 6,
-      "topics": [
-        "baidu",
-        "dumate",
-        "magpie-plugin",
-        "opencode",
-        "plugin",
-        "provider"
-      ],
-      "updatedAt": "2026-12-04T16:33:32Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-dumate-plus.png",
-      "install": "magpie plugin add github:MYCF711/magpie-dumate-plus"
     },
     {
       "provider": "github",
@@ -305,36 +385,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-ki11a-Conton-magpie-cloudbase.png",
       "install": "magpie plugin add github:ki11a-Conton/magpie-cloudbase"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-croli",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-croli",
-      "displayName": "Croli 免费模型 Croli Free Models",
-      "description": "Expose the verified Croli gateway models through magpie with native API-key passthrough, device signing for Croli free models, and no official-client prompt injection.",
-      "summary": "magpie 里的 Croli 供应商：支持免费模型的设备签名、登录自动续期，另有积分、每日签到与邀请链接。本机登录过 Croli 客户端后，模型可直接调用。",
-      "version": "0.1.11",
-      "npmName": "magpie-croli",
-      "providers": [
-        "croli"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 12,
-      "topics": [
-        "claude",
-        "croli",
-        "deepseek",
-        "magpie",
-        "magpie-plugin",
-        "opencode"
-      ],
-      "updatedAt": "2026-12-01T18:27:38Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-MYCF711-magpie-croli.png",
-      "install": "magpie plugin add github:MYCF711/magpie-croli"
     },
     {
       "provider": "github",
@@ -623,33 +673,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-3294798852-magpie-doubao-work.png",
       "install": "magpie plugin add github:3294798852/magpie-doubao-work"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-monkeycode",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-monkeycode",
-      "displayName": "MonkeyCode 与百智云",
-      "description": "MonkeyCode 国内站 / 国际站 + 百智云 magpie 插件：百智云「本机导入」「浏览器登录」成功后自动开通并写入国内 MonkeyCode（后台执行、失败不影响百智云登录、按 uid 去重）；百智云只保留这两条登录路，国内站只认百智云身份，国际站独立（API Key / 账号密码 / 本机导入 / 浏览器）；支持双方邀请码、网关签名与「每日额度 / 积分」计费标识。",
-      "summary": "签入 MonkeyCode 国内站、国际站与百智云，把它们的模型提供给 magpie 里的每个 agent。「从本机客户端导入」或「浏览器登录」成功后，会在后台用同一个百智云身份自动开通并写入国内 MonkeyCode —— 不用点第二次；后台失败不影响百智云登录；按 uid 去重、写入后回读确认、账号库读不出来就一个字节都不写。百智云只保留这两条登录路，国内站只认百智云身份，国际站保持独立（API Key / 账号密码 / 本机导入 / 浏览器）。支持双方的邀请码、网关请求签名，以及按模型标注「每日额度 / 积分」的计费口径。MonkeyCode 两站支持每日签到；百智云按量扣积分，没有每日 token 池。平台自 2026-11-11 起不再给基础用户发每日赠送额度：这类账号如实显示「平台未发放」并全部按积分计费，专业版 / 期间版额度不受影响。",
-      "version": "0.2.47",
-      "npmName": "magpie-monkeycode",
-      "providers": [
-        "monkeycode",
-        "monkeycodeintl",
-        "baizhi"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 10,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-11-23T20:46:12Z",
-      "npmVersion": "0.2.47",
-      "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
-      "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
     },
     {
       "provider": "github",
@@ -979,29 +1002,6 @@
       "npmVersion": "0.1.6",
       "icon": "data/icons/github-MYCF711-magpie-opc-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-opc-auth"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-ima-local-auth",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-ima-local-auth",
-      "displayName": "ima (local client)",
-      "description": "magpie / OpenCode provider plugin for the ima.copilot desktop app: its free DeepSeek and Tencent HY models, imported from the client already signed in on this machine, without pasting cookies.",
-      "summary": "把本机已登录的 ima.copilot 客户端里的 DeepSeek / Tencent HY 免费模型接进 magpie，不用粘贴 cookie。",
-      "version": "0.3.3",
-      "npmName": "magpie-ima-local-auth",
-      "providers": [
-        "ima"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 1,
-      "topics": [],
-      "updatedAt": "2026-11-04T09:04:15Z",
-      "npmVersion": "0.3.2",
-      "icon": "data/icons/github-MYCF711-magpie-ima-local-auth.png",
-      "install": "magpie plugin add github:MYCF711/magpie-ima-local-auth"
     },
     {
       "provider": "github",
