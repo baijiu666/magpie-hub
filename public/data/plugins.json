@@ -43,6 +43,76 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-xiaoyiwork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
+      "displayName": "小艺Work",
+      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
+      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
+      "version": "0.2.9",
+      "npmName": "@baijiu666/magpie-xiaoyiwork",
+      "providers": [
+        "xiaoyiwork"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "magpie",
+        "magpie-plugin",
+        "provider",
+        "xiaoyiwork"
+      ],
+      "updatedAt": "2026-12-05T02:12:14Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-yuankongai",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
+      "displayName": "元空 AI",
+      "description": "magpie providers for 元空 AI: ChatExcel and E2Sci — browser login, OpenAI-compatible chat completions.",
+      "summary": "把元空AI 的两条产品线接进 magpie。",
+      "version": "0.2.7",
+      "npmName": "magpie-yuankongai",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-05T02:03:46Z",
+      "npmVersion": "0.2.6",
+      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
+      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-design",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-design",
+      "displayName": "堆友 D.DESIGN",
+      "description": "magpie provider plugin for 堆友 D.DESIGN — browser cookie login, OpenAI-compatible agent chat.",
+      "summary": "把堆友 Agent 的模型接进 magpie。只支持浏览器登录。",
+      "version": "0.3.3",
+      "npmName": "magpie-design",
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-05T01:13:30Z",
+      "npmVersion": "0.3.3",
+      "icon": "data/icons/github-baijiu666-magpie-design.png",
+      "install": "magpie plugin add github:baijiu666/magpie-design"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-dumate-plus",
       "host": "github.com",
@@ -93,48 +163,6 @@
       "npmVersion": "0.4.11",
       "icon": "data/icons/github-MYCF711-magpie-trustoken-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-trustoken-auth"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-yuankongai",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
-      "displayName": "元空 AI",
-      "description": "magpie provider plugin for ChatExcel — browser login and local import, OpenAI-compatible chat completions.",
-      "summary": "把元空AI 的两条产品线接进 magpie。",
-      "version": "0.2.5",
-      "npmName": "magpie-yuankongai",
-      "providers": [],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-04T14:54:45Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
-      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-design",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-design",
-      "displayName": "堆友 D.DESIGN",
-      "description": "magpie provider plugin for 堆友 D.DESIGN — browser cookie login, OpenAI-compatible agent chat.",
-      "summary": "把堆友 Agent 的模型接进 magpie。只支持浏览器登录。",
-      "version": "0.3.1",
-      "npmName": "magpie-design",
-      "providers": [],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [],
-      "updatedAt": "2026-12-04T14:54:25Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-design.png",
-      "install": "magpie plugin add github:baijiu666/magpie-design"
     },
     {
       "provider": "github",
@@ -245,7 +273,7 @@
         "opencode-plugin"
       ],
       "updatedAt": "2026-12-03T15:12:50Z",
-      "npmVersion": null,
+      "npmVersion": "0.3.8",
       "icon": "data/icons/github-MYCF711-magpie-officeace.png",
       "install": "magpie plugin add github:MYCF711/magpie-officeace"
     },
@@ -382,34 +410,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-PhanthyCode.png",
       "install": "magpie plugin add github:baijiu666/magpie-PhanthyCode"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-xiaoyiwork",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
-      "displayName": "小艺Work",
-      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
-      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
-      "version": "0.2.9",
-      "npmName": "@baijiu666/magpie-xiaoyiwork",
-      "providers": [
-        "xiaoyiwork"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [
-        "magpie",
-        "magpie-plugin",
-        "provider",
-        "xiaoyiwork"
-      ],
-      "updatedAt": "2026-12-01T08:09:32Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
-      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
     },
     {
       "provider": "github",
@@ -647,7 +647,7 @@
         "magpie-plugin"
       ],
       "updatedAt": "2026-11-23T20:46:12Z",
-      "npmVersion": null,
+      "npmVersion": "0.2.47",
       "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
       "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
     },
@@ -671,7 +671,7 @@
       "stars": 1,
       "topics": [],
       "updatedAt": "2026-11-21T15:48:37Z",
-      "npmVersion": null,
+      "npmVersion": "0.5.1",
       "icon": "data/icons/github-MYCF711-magpie-qwenwork-affiliate.png",
       "install": "magpie plugin add github:MYCF711/magpie-qwenwork-affiliate"
     },
@@ -733,7 +733,7 @@
         "tool-calling"
       ],
       "updatedAt": "2026-11-19T08:38:05Z",
-      "npmVersion": null,
+      "npmVersion": "0.2.0",
       "icon": "data/icons/github-3294798852-magpie-musework-plus.png",
       "install": "magpie plugin add github:3294798852/magpie-musework-plus"
     },
@@ -837,7 +837,7 @@
       "stars": 0,
       "topics": [],
       "updatedAt": "2026-11-11T01:25:03+08:00",
-      "npmVersion": null,
+      "npmVersion": "1.5.0",
       "icon": "data/icons/gitee-Ghandi-workbuddy-pro.png",
       "install": "magpie plugin add git+https://gitee.com/Ghandi/workbuddy-pro"
     },
@@ -893,7 +893,7 @@
         "super-magic"
       ],
       "updatedAt": "2026-11-05T08:14:55Z",
-      "npmVersion": null,
+      "npmVersion": "1.0.0",
       "icon": "data/icons/github-MYCF711-magpie-magicrew-auth.png",
       "install": "magpie plugin add github:MYCF711/magpie-magicrew-auth"
     },
