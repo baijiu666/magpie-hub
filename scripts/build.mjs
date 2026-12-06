@@ -376,7 +376,9 @@ async function detail(repo) {
     ? entry.providers
     : Array.isArray(magpie.providers)
       ? magpie.providers
-      : [];
+      : isRecord(magpie.providers)
+        ? Object.keys(magpie.providers)
+        : [];
   const iconCandidates = [...new Set([magpie.icon, page.icon, entry?.icon])]
     .filter((value) => typeof value === "string" && value.trim())
     .map((value) => value.trim());
