@@ -362,7 +362,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 20,
+      "stars": 21,
       "topics": [],
       "updatedAt": "2026-12-06T08:47:46Z",
       "npmVersion": "0.2.8",
@@ -521,7 +521,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 10,
+      "stars": 11,
       "topics": [
         "iflytek",
         "loomy",
@@ -695,7 +695,7 @@
       "providers": [],
       "paused": false,
       "fork": false,
-      "stars": 5,
+      "stars": 6,
       "topics": [
         "browser-login",
         "chat-completions",
