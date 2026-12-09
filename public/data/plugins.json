@@ -44,13 +44,112 @@
     {
       "provider": "github",
       "owner": "baijiu666",
+      "repo": "magpie-yuankongai",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
+      "displayName": "magpie-yuankongai",
+      "description": "magpie plugin for 元空AI: 酷表 ChatExcel and E2Sci",
+      "summary": "本仓库已停止更新与维护，代码已移除，仅保留本说明。",
+      "version": null,
+      "npmName": null,
+      "providers": [],
+      "paused": false,
+      "fork": false,
+      "stars": 21,
+      "topics": [],
+      "updatedAt": "2026-12-09T10:35:02Z",
+      "npmVersion": null,
+      "icon": null,
+      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-Floatboat",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-Floatboat",
+      "displayName": "Floatboat",
+      "description": "magpie-Floatboat 把 Floatboat 桌面端背后的 New API 模型网关接进 magpie。支持浏览器登录与从本机客户端导入，聊天走官方 FBK1 加密鉴权。模型目录来自桌面端 0.7.2 的官方目录，运行时尝试从上游刷新。",
+      "summary": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 网关接进 magpie。浏览器登录或从本机客户端导入，用会话换网关的 sk- key，再用官方 FBK1 加密鉴权转发对话。模型目录取桌面端 0.7.2 官方表，并尝试从上游刷新；积分用文字窗口显示。",
+      "version": "0.1.14",
+      "npmName": "@baijiu666/magpie-floatboat",
+      "providers": [
+        "floatboat"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-09T10:20:34Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
+      "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-xiaoyiwork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
+      "displayName": "小艺Work",
+      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
+      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
+      "version": "0.3.1",
+      "npmName": "@baijiu666/magpie-xiaoyiwork",
+      "providers": [
+        "xiaoyiwork"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [
+        "magpie",
+        "magpie-plugin",
+        "provider",
+        "xiaoyiwork"
+      ],
+      "updatedAt": "2026-12-09T10:20:08Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-MuseWork",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-MuseWork",
+      "displayName": "MuseWork",
+      "description": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "summary": "MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
+      "version": "0.1.6",
+      "npmName": "@baijiu666/magpie-musework",
+      "providers": [
+        "musework"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 1,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-09T10:06:39Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-MuseWork.png",
+      "install": "magpie plugin add github:baijiu666/magpie-MuseWork"
+    },
+    {
+      "provider": "github",
+      "owner": "baijiu666",
       "repo": "magpie-musicbuddy",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-musicbuddy",
       "displayName": "MusicBuddy",
       "description": "Magpie provider for MusicBuddy (Tencent Music) over pure HTTP: browser sign-in, AG-UI SSE chat, model catalog and credit usage.",
       "summary": "MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插件。纯 HTTP：浏览器登录只取令牌，之后聊天、模型、额度由插件进程发请求。协议证据：docs/reverse/musicbuddy/protocol.md、endpoints.json、captures/（真实 SSE 样本 9108 字节，captures/14）。",
-      "version": "0.3.6",
+      "version": "0.3.9",
       "npmName": "magpie-musicbuddy",
       "providers": [
         "musicbuddy"
@@ -59,7 +158,7 @@
       "fork": false,
       "stars": 0,
       "topics": [],
-      "updatedAt": "2026-12-09T00:35:54Z",
+      "updatedAt": "2026-12-09T08:57:17Z",
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-musicbuddy.png",
       "install": "magpie plugin add github:baijiu666/magpie-musicbuddy"
@@ -168,31 +267,6 @@
     {
       "provider": "github",
       "owner": "baijiu666",
-      "repo": "magpie-MuseWork",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-MuseWork",
-      "displayName": "magpie-MuseWork",
-      "description": "magpie-MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
-      "summary": "magpie-MuseWork：把 MuseWork（Muse AI 的 AI 工作伙伴）接进 magpie。",
-      "version": "0.1.5",
-      "npmName": "@baijiu666/magpie-musework",
-      "providers": [
-        "musework"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 1,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-06T14:04:03Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-MuseWork.png",
-      "install": "magpie plugin add github:baijiu666/magpie-MuseWork"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
       "repo": "magpie-FreePI",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-FreePI",
@@ -274,34 +348,6 @@
     {
       "provider": "github",
       "owner": "baijiu666",
-      "repo": "magpie-xiaoyiwork",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-xiaoyiwork",
-      "displayName": "小艺Work",
-      "description": "This plugin connects magpie to the model gateway from Huawei HAG. The XiaoyiWork desktop client uses this gateway. The plugin reuses the sign-in record that the client keeps on this machine. The plugin does not need an API key.",
-      "summary": "magpie-XiaoyiWork：把「小艺Work」桌面端背后的华为 HAG 模型网关接进 magpie，复用本机客户端登录态，无需 API key。",
-      "version": "0.2.9",
-      "npmName": "@baijiu666/magpie-xiaoyiwork",
-      "providers": [
-        "xiaoyiwork"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [
-        "magpie",
-        "magpie-plugin",
-        "provider",
-        "xiaoyiwork"
-      ],
-      "updatedAt": "2026-12-06T14:01:24Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-xiaoyiwork.png",
-      "install": "magpie plugin add github:baijiu666/magpie-xiaoyiwork"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
       "repo": "magpie-ShadowBot",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-ShadowBot",
@@ -367,30 +413,6 @@
       "npmVersion": "0.3.4",
       "icon": "data/icons/github-baijiu666-magpie-design.png",
       "install": "magpie plugin add github:baijiu666/magpie-design"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
-      "repo": "magpie-yuankongai",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-yuankongai",
-      "displayName": "元空 AI",
-      "description": "magpie providers for 元空 AI: ChatExcel and E2Sci — browser login, OpenAI-compatible chat completions.",
-      "summary": "把元空AI 的两条产品线接进 magpie。",
-      "version": "0.2.8",
-      "npmName": "magpie-yuankongai",
-      "providers": [
-        "chatexcel",
-        "e2sci"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 21,
-      "topics": [],
-      "updatedAt": "2026-12-06T08:47:46Z",
-      "npmVersion": "0.2.8",
-      "icon": "data/icons/github-baijiu666-magpie-yuankongai.png",
-      "install": "magpie plugin add github:baijiu666/magpie-yuankongai"
     },
     {
       "provider": "github",
@@ -576,7 +598,7 @@
       ],
       "paused": false,
       "fork": false,
-      "stars": 0,
+      "stars": 1,
       "topics": [
         "cloudbase",
         "magpie",
@@ -592,31 +614,6 @@
     {
       "provider": "github",
       "owner": "baijiu666",
-      "repo": "magpie-Floatboat",
-      "host": "github.com",
-      "repoUrl": "https://github.com/baijiu666/magpie-Floatboat",
-      "displayName": "Floatboat",
-      "description": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 模型网关接进 magpie。支持浏览器登录，也可从本机客户端导入以换取 sk- key。使用官方 FBK1 加密鉴权。包含 13 个模型、积分进度条与新手积分自动领取。",
-      "summary": "magpie-Floatboat：把 Floatboat 桌面端背后的 New API 网关接进 magpie —— 浏览器登录或从本机客户端导入，用会话换网关的 sk- key，再用官方 FBK1 加密鉴权转发对话。13 个模型、积分进度条、新手积分自动领取。",
-      "version": "0.1.12",
-      "npmName": "@baijiu666/magpie-floatboat",
-      "providers": [
-        "floatboat"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 0,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-01T11:58:32Z",
-      "npmVersion": null,
-      "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
-      "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
-    },
-    {
-      "provider": "github",
-      "owner": "baijiu666",
       "repo": "magpie-Capy",
       "host": "github.com",
       "repoUrl": "https://github.com/baijiu666/magpie-Capy",
@@ -628,7 +625,7 @@
       "providers": [],
       "paused": false,
       "fork": false,
-      "stars": 3,
+      "stars": 4,
       "topics": [],
       "updatedAt": "2026-11-30T18:27:31Z",
       "npmVersion": "0.2.3",
