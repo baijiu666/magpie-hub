@@ -43,6 +43,29 @@
   "plugins": [
     {
       "provider": "github",
+      "owner": "baijiu666",
+      "repo": "magpie-musicbuddy",
+      "host": "github.com",
+      "repoUrl": "https://github.com/baijiu666/magpie-musicbuddy",
+      "displayName": "MusicBuddy",
+      "description": "Magpie provider for MusicBuddy (Tencent Music) over pure HTTP: browser sign-in, AG-UI SSE chat, model catalog and credit usage.",
+      "summary": "MusicBuddy（腾讯音乐人的 AI 音乐创作平台）的 magpie provider 插件。纯 HTTP：浏览器登录只取令牌，之后聊天、模型、额度由插件进程发请求。协议证据：docs/reverse/musicbuddy/protocol.md、endpoints.json、captures/（真实 SSE 样本 9108 字节，captures/14）。",
+      "version": "0.3.6",
+      "npmName": "magpie-musicbuddy",
+      "providers": [
+        "musicbuddy"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 0,
+      "topics": [],
+      "updatedAt": "2026-12-09T00:35:54Z",
+      "npmVersion": null,
+      "icon": "data/icons/github-baijiu666-magpie-musicbuddy.png",
+      "install": "magpie plugin add github:baijiu666/magpie-musicbuddy"
+    },
+    {
+      "provider": "github",
       "owner": "MYCF711",
       "repo": "magpie-dumate-plus",
       "host": "github.com",
