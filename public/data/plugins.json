@@ -50,7 +50,7 @@
       "displayName": "WorkRally",
       "description": "Magpie provider for WorkRally over pure HTTP: browser sign-in, cookie import, chat, tasks and credit usage.",
       "summary": "把 WorkRally 接入 magpie。运行期纯 HTTP，不启动常驻浏览器。",
-      "version": "0.1.8",
+      "version": "0.1.9",
       "npmName": "magpie-workrally",
       "providers": [
         "workrally"
@@ -59,10 +59,37 @@
       "fork": false,
       "stars": 0,
       "topics": [],
-      "updatedAt": "2026-12-11T13:01:56Z",
+      "updatedAt": "2026-12-12T07:46:24Z",
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-workrally.png",
       "install": "magpie plugin add github:baijiu666/magpie-workrally"
+    },
+    {
+      "provider": "github",
+      "owner": "MYCF711",
+      "repo": "magpie-monkeycode",
+      "host": "github.com",
+      "repoUrl": "https://github.com/MYCF711/magpie-monkeycode",
+      "displayName": "MonkeyCode 与百智云",
+      "description": "MonkeyCode 国内站 / 国际站 + 百智云 magpie 插件：百智云「本机导入」「浏览器登录」成功后自动开通并写入国内 MonkeyCode（后台执行、失败不影响百智云登录、按 uid 去重）；百智云只保留这两条登录路，国内站只认百智云身份，国际站独立（API Key / 账号密码 / 本机导入 / 浏览器）；支持双方邀请码、网关签名与「每日额度 / 积分」计费标识；平台目录里的模型全量上架，含 OpenAI Responses / Chat Completions 协议与未上架条目。",
+      "summary": "签入 MonkeyCode 国内站、国际站与百智云，把它们的模型提供给 magpie 里的每个 agent。「从本机客户端导入」或「浏览器登录」成功后，会在后台用同一个百智云身份自动开通并写入国内 MonkeyCode —— 不用点第二次；后台失败不影响百智云登录；按 uid 去重、写入后回读确认、账号库读不出来就一个字节都不写。百智云只保留这两条登录路，国内站只认百智云身份，国际站保持独立（API Key / 账号密码 / 本机导入 / 浏览器）。支持双方的邀请码、网关请求签名，以及按模型标注「每日额度 / 积分」的计费口径。MonkeyCode 两站支持每日签到；百智云按量扣积分，没有每日 token 池。平台自 2026-11-11 起不再给基础用户发每日赠送额度：这类账号如实显示「平台未发放」并全部按积分计费，专业版 / 期间版额度不受影响。",
+      "version": "0.2.55",
+      "npmName": "magpie-monkeycode",
+      "providers": [
+        "monkeycode",
+        "monkeycodeintl",
+        "baizhi"
+      ],
+      "paused": false,
+      "fork": false,
+      "stars": 11,
+      "topics": [
+        "magpie-plugin"
+      ],
+      "updatedAt": "2026-12-11T20:08:22Z",
+      "npmVersion": "0.2.50",
+      "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
+      "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
     },
     {
       "provider": "github",
@@ -116,33 +143,6 @@
       "npmVersion": null,
       "icon": "data/icons/github-baijiu666-magpie-Floatboat.png",
       "install": "magpie plugin add github:baijiu666/magpie-Floatboat"
-    },
-    {
-      "provider": "github",
-      "owner": "MYCF711",
-      "repo": "magpie-monkeycode",
-      "host": "github.com",
-      "repoUrl": "https://github.com/MYCF711/magpie-monkeycode",
-      "displayName": "MonkeyCode 与百智云",
-      "description": "MonkeyCode 国内站 / 国际站 + 百智云 magpie 插件：百智云「本机导入」「浏览器登录」成功后自动开通并写入国内 MonkeyCode（后台执行、失败不影响百智云登录、按 uid 去重）；百智云只保留这两条登录路，国内站只认百智云身份，国际站独立（API Key / 账号密码 / 本机导入 / 浏览器）；支持双方邀请码、网关签名与「每日额度 / 积分」计费标识；平台目录里的模型全量上架，含 OpenAI Responses / Chat Completions 协议与未上架条目。",
-      "summary": "签入 MonkeyCode 国内站、国际站与百智云，把它们的模型提供给 magpie 里的每个 agent。「从本机客户端导入」或「浏览器登录」成功后，会在后台用同一个百智云身份自动开通并写入国内 MonkeyCode —— 不用点第二次；后台失败不影响百智云登录；按 uid 去重、写入后回读确认、账号库读不出来就一个字节都不写。百智云只保留这两条登录路，国内站只认百智云身份，国际站保持独立（API Key / 账号密码 / 本机导入 / 浏览器）。支持双方的邀请码、网关请求签名，以及按模型标注「每日额度 / 积分」的计费口径。MonkeyCode 两站支持每日签到；百智云按量扣积分，没有每日 token 池。平台自 2026-11-11 起不再给基础用户发每日赠送额度：这类账号如实显示「平台未发放」并全部按积分计费，专业版 / 期间版额度不受影响。",
-      "version": "0.2.55",
-      "npmName": "magpie-monkeycode",
-      "providers": [
-        "monkeycode",
-        "monkeycodeintl",
-        "baizhi"
-      ],
-      "paused": false,
-      "fork": false,
-      "stars": 11,
-      "topics": [
-        "magpie-plugin"
-      ],
-      "updatedAt": "2026-12-11T03:04:06Z",
-      "npmVersion": "0.2.50",
-      "icon": "data/icons/github-MYCF711-magpie-monkeycode.png",
-      "install": "magpie plugin add github:MYCF711/magpie-monkeycode"
     },
     {
       "provider": "github",
@@ -648,7 +648,7 @@
       "providers": [],
       "paused": false,
       "fork": false,
-      "stars": 4,
+      "stars": 5,
       "topics": [],
       "updatedAt": "2026-11-30T18:27:31Z",
       "npmVersion": "0.2.3",
